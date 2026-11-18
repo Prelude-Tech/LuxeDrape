@@ -8,6 +8,7 @@ import {
 import toast from 'react-hot-toast'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
+import SeoHead from '../../components/seo/SeoHead'
 import api from '../../lib/api'
 import { notifyCatalogUpdated } from '../../lib/broadcast'
 
@@ -23,17 +24,17 @@ const EMPTY_FORM = {
 
 function StatCard({ label, value, icon: Icon, accent = 'gold', subtext }) {
   const accentStyles = {
-    gold: 'bg-[#C5A059]/15 text-[#DFBE76] border-[#C5A059]/30',
-    dark: 'bg-[#1C1917] text-[#DFBE76] border-[#3A342E]',
+    gold: 'bg-[#C16B45]/15 text-[#E9DCC5] border-[#C16B45]/30',
+    dark: 'bg-[#211B1B] text-[#E9DCC5] border-[#3A342E]',
     emerald: 'bg-[#1E6744]/15 text-[#2E8B57] border-[#1E6744]/30',
   }
 
   return (
-    <div className="bg-white rounded-3xl p-6 border border-[#EBE5DC] shadow-[0_4px_20px_rgba(28,25,23,0.03)] flex items-center justify-between">
+    <div className="bg-[#FFFCF6] rounded-3xl p-6 border border-[#D5C7B0] shadow-[0_4px_20px_rgba(28,25,23,0.03)] flex items-center justify-between">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8E867B] mb-1">{label}</p>
-        <p className="text-3xl font-serif font-bold text-[#1C1917]">{value ?? '—'}</p>
-        {subtext && <p className="text-xs text-[#736B61] mt-1 font-light">{subtext}</p>}
+        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#645B51] mb-1">{label}</p>
+        <p className="text-3xl font-serif font-bold text-[#211B1B]">{value ?? '—'}</p>
+        {subtext && <p className="text-xs text-[#645B51] mt-1 font-light">{subtext}</p>}
       </div>
       <div className={`w-14 h-14 rounded-2xl flex items-center justify-center border ${accentStyles[accent] || accentStyles.gold}`}>
         <Icon className="w-6 h-6" />
@@ -44,22 +45,22 @@ function StatCard({ label, value, icon: Icon, accent = 'gold', subtext }) {
 
 function ConfirmModal({ message, onConfirm, onCancel }) {
   return (
-    <div className="fixed inset-0 bg-[#141210]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-[#211B1B]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
-        className="bg-white rounded-3xl p-8 max-w-sm w-full border border-[#E8E2D8] shadow-2xl"
+        className="bg-[#FFFCF6] rounded-3xl p-8 max-w-sm w-full border border-[#D5C7B0] shadow-2xl"
       >
         <div className="w-12 h-12 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center mb-4 text-red-600">
           <Trash2 className="w-6 h-6" />
         </div>
-        <h3 className="font-serif font-semibold text-xl text-[#1C1917] mb-2">Confirm Archival</h3>
-        <p className="text-[#736B61] text-xs leading-relaxed mb-6">{message}</p>
+        <h3 className="font-serif font-semibold text-xl text-[#211B1B] mb-2">Confirm Archival</h3>
+        <p className="text-[#645B51] text-xs leading-relaxed mb-6">{message}</p>
         <div className="flex gap-3">
           <button
             onClick={onCancel}
-            className="flex-1 px-4 py-2.5 rounded-xl border border-[#DDD5C7] text-xs uppercase tracking-wider font-semibold text-[#57524A] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+            className="flex-1 px-4 py-2.5 rounded-xl border border-[#CFC2AC] text-xs uppercase tracking-wider font-semibold text-[#211B1B] hover:bg-[#E9DCC5] transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -129,116 +130,116 @@ function EditModal({ product, onClose, onSaved }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-[#141210]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 bg-[#211B1B]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
-        className="bg-white rounded-3xl p-8 w-full max-w-lg border border-[#E8E2D8] shadow-2xl my-6"
+        className="bg-[#FFFCF6] rounded-3xl p-8 w-full max-w-lg border border-[#D5C7B0] shadow-2xl my-6"
       >
-        <div className="flex items-center justify-between pb-4 border-b border-[#EAE3D6] mb-6">
+        <div className="flex items-center justify-between pb-4 border-b border-[#D5C7B0] mb-6">
           <div>
-            <span className="text-[10px] uppercase font-bold tracking-[0.24em] text-[#C5A059] block">
+            <span className="text-[10px] uppercase font-bold tracking-[0.24em] text-[#C16B45] block">
               Atelier Product Editing
             </span>
-            <h3 className="text-2xl font-serif font-semibold text-[#1C1917]">
+            <h3 className="text-2xl font-serif font-semibold text-[#211B1B]">
               {product.product_name}
             </h3>
           </div>
-          <button onClick={onClose} className="p-2 rounded-xl text-[#8E867B] hover:text-[#1C1917] hover:bg-[#FAF8F5]">
+          <button onClick={onClose} className="p-2 rounded-xl text-[#645B51] hover:text-[#211B1B] hover:bg-[#E9DCC5]">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="space-y-4 max-h-[65vh] overflow-y-auto pr-1">
           {imagePreview && (
-            <div className="relative rounded-2xl overflow-hidden aspect-[16/9] border border-[#E5DFD4] bg-[#F7F4EE]">
+            <div className="relative rounded-2xl overflow-hidden aspect-[16/9] border border-[#E5DFD4] bg-[#E9DCC5]">
               <img src={imagePreview} alt="preview" className="w-full h-full object-cover" />
             </div>
           )}
 
           <label className="block">
-            <span className="text-xs uppercase tracking-wider font-semibold text-[#57524A] mb-1.5 block">
+            <span className="text-xs uppercase tracking-wider font-semibold text-[#211B1B] mb-1.5 block">
               Replace Garment Visual
             </span>
             <input
               type="file"
               accept="image/*"
               onChange={handleImage}
-              className="block w-full text-xs text-[#736B61] file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:uppercase file:tracking-wider file:bg-[#1C1917] file:text-[#DFBE76] hover:file:opacity-90"
+              className="block w-full text-xs text-[#645B51] file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:uppercase file:tracking-wider file:bg-[#211B1B] file:text-[#E9DCC5] hover:file:opacity-90"
             />
           </label>
 
           <div>
-            <label className="block text-xs uppercase tracking-wider font-semibold text-[#57524A] mb-1">
+            <label className="block text-xs uppercase tracking-wider font-semibold text-[#211B1B] mb-1">
               Garment Title
             </label>
             <input
               type="text"
               value={form.product_name}
               onChange={e => setForm(f => ({ ...f, product_name: e.target.value }))}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD5C7] text-sm focus:outline-none focus:border-[#C5A059]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFC2AC] text-sm focus:outline-none focus:border-[#C16B45]"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs uppercase tracking-wider font-semibold text-[#57524A] mb-1">
+              <label className="block text-xs uppercase tracking-wider font-semibold text-[#211B1B] mb-1">
                 Valuation (₹)
               </label>
               <input
                 type="number"
                 value={form.price}
                 onChange={e => setForm(f => ({ ...f, price: e.target.value }))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD5C7] text-sm focus:outline-none focus:border-[#C5A059]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFC2AC] text-sm focus:outline-none focus:border-[#C16B45]"
               />
             </div>
             <div>
-              <label className="block text-xs uppercase tracking-wider font-semibold text-[#57524A] mb-1">
+              <label className="block text-xs uppercase tracking-wider font-semibold text-[#211B1B] mb-1">
                 Fabric Spec
               </label>
               <input
                 type="text"
                 value={form.fabric}
                 onChange={e => setForm(f => ({ ...f, fabric: e.target.value }))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD5C7] text-sm focus:outline-none focus:border-[#C5A059]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFC2AC] text-sm focus:outline-none focus:border-[#C16B45]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wider font-semibold text-[#57524A] mb-1">
+            <label className="block text-xs uppercase tracking-wider font-semibold text-[#211B1B] mb-1">
               Atelier Narrative
             </label>
             <textarea
               value={form.description}
               onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
               rows={3}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD5C7] text-sm focus:outline-none focus:border-[#C5A059] resize-none"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFC2AC] text-sm focus:outline-none focus:border-[#C16B45] resize-none"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs uppercase tracking-wider font-semibold text-[#57524A] mb-1">
+              <label className="block text-xs uppercase tracking-wider font-semibold text-[#211B1B] mb-1">
                 Category
               </label>
               <select
                 value={form.category}
                 onChange={e => setForm(f => ({ ...f, category: e.target.value }))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD5C7] text-xs font-semibold focus:outline-none focus:border-[#C5A059]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFC2AC] text-xs font-semibold focus:outline-none focus:border-[#C16B45]"
               >
                 {CATEGORIES.map(c => <option key={c}>{c}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-xs uppercase tracking-wider font-semibold text-[#57524A] mb-1">
+              <label className="block text-xs uppercase tracking-wider font-semibold text-[#211B1B] mb-1">
                 Silhouette
               </label>
               <select
                 value={form.sub_category}
                 onChange={e => setForm(f => ({ ...f, sub_category: e.target.value }))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD5C7] text-xs font-semibold focus:outline-none focus:border-[#C5A059]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFC2AC] text-xs font-semibold focus:outline-none focus:border-[#C16B45]"
               >
                 {SUB_CATEGORIES.map(s => <option key={s}>{s}</option>)}
               </select>
@@ -246,7 +247,7 @@ function EditModal({ product, onClose, onSaved }) {
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wider font-semibold text-[#57524A] mb-2">
+            <label className="block text-xs uppercase tracking-wider font-semibold text-[#211B1B] mb-2">
               Size Matrix
             </label>
             <div className="flex flex-wrap gap-2">
@@ -257,8 +258,8 @@ function EditModal({ product, onClose, onSaved }) {
                   onClick={() => toggleSize(size)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                     form.sizes_available.includes(size)
-                      ? 'bg-[#1C1917] text-[#DFBE76]'
-                      : 'border border-[#DDD5C7] text-[#736B61] hover:bg-[#FAF8F5]'
+                      ? 'bg-[#211B1B] text-[#E9DCC5]'
+                      : 'border border-[#CFC2AC] text-[#645B51] hover:bg-[#E9DCC5]'
                   }`}
                 >
                   {size}
@@ -268,17 +269,17 @@ function EditModal({ product, onClose, onSaved }) {
           </div>
         </div>
 
-        <div className="flex gap-3 mt-6 pt-4 border-t border-[#EAE3D6]">
+        <div className="flex gap-3 mt-6 pt-4 border-t border-[#D5C7B0]">
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-2.5 rounded-xl border border-[#DDD5C7] text-xs uppercase tracking-wider font-semibold text-[#57524A] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+            className="flex-1 px-4 py-2.5 rounded-xl border border-[#CFC2AC] text-xs uppercase tracking-wider font-semibold text-[#211B1B] hover:bg-[#E9DCC5] transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="flex-1 px-4 py-2.5 rounded-xl bg-[#1C1917] hover:bg-[#2A241F] text-[#DFBE76] text-xs uppercase tracking-wider font-semibold transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
+            className="flex-1 px-4 py-2.5 rounded-xl bg-[#211B1B] hover:bg-[#4F212B] text-[#E9DCC5] text-xs uppercase tracking-wider font-semibold transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
           >
             {saving ? 'Updating...' : 'Commit Changes'}
           </button>
@@ -386,30 +387,19 @@ export default function MasterDashboard() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex">
+    <div className="min-h-screen bg-[#E9DCC5] flex flex-col lg:flex-row">
+      <SeoHead title="Master Admin Studio" path="/admin/dashboard" noIndex />
       {/* Atelier Sidebar */}
-      <aside className="w-64 bg-[#141210] text-[#FAF8F5] flex flex-col min-h-screen fixed left-0 top-0 bottom-0 z-30 border-r border-[#26211C]">
-        <div className="p-6 border-b border-[#26211C]">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#DFBE76] via-[#C5A059] to-[#9E7B36] p-[1px]">
-              <div className="w-full h-full bg-[#1C1917] rounded-[11px] flex items-center justify-center">
-                <Sparkles className="w-4 h-4 text-[#DFBE76]" />
-              </div>
-            </div>
-            <div>
-              <span className="font-serif font-semibold text-lg tracking-wider block leading-tight">
-                LUXE <span className="italic font-normal text-[#C5A059]">DRAPE</span>
-              </span>
-              <span className="text-[9px] uppercase tracking-[0.24em] text-[#8E867B] block font-medium">
-                Admin Console
-              </span>
-            </div>
-          </div>
+      <aside className="w-full lg:w-64 bg-[#211B1B] text-[#E9DCC5] flex flex-col lg:min-h-screen lg:fixed lg:left-0 lg:top-0 lg:bottom-0 z-30 border-b lg:border-b-0 lg:border-r border-[#332A2A]">
+        <div className="p-6 border-b border-[#332A2A]">
+          <Link to="/" className="inline-block">
+            <img src="/assets/brand/logo-wordmark-light.svg" alt="LuxeDrape" className="h-8 w-auto" />
+          </Link>
 
-          <div className="mt-5 p-3 rounded-2xl bg-[#1C1917] border border-[#2F2923]">
-            <p className="text-[10px] uppercase font-bold tracking-wider text-[#C5A059]">Active Session</p>
-            <p className="font-semibold text-sm text-[#FAF8F5] truncate">{user?.username}</p>
-            <div className="inline-flex items-center gap-1.5 mt-1.5 px-2 py-0.5 rounded-full bg-[#DFBE76]/15 border border-[#DFBE76]/30 text-[#DFBE76] text-[10px] font-bold uppercase tracking-wider">
+          <div className="mt-5 p-3 rounded-[10px] bg-[#2B2323] border border-[#332A2A]">
+            <p className="text-[10px] uppercase font-bold tracking-wider text-[#E2A284]">Active Session</p>
+            <p className="font-semibold text-sm text-[#FFFCF6] truncate">{user?.username}</p>
+            <div className="inline-flex items-center gap-1.5 mt-1.5 px-2 py-0.5 rounded-[4px] bg-[#682E3B] border border-[#E9DCC5]/25 text-[#FFFCF6] text-[10px] font-bold uppercase tracking-wider">
               <ShieldCheck className="w-3 h-3" /> Master Admin
             </div>
           </div>
@@ -420,10 +410,10 @@ export default function MasterDashboard() {
             <button
               key={key}
               onClick={() => setActiveTab(key)}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+              className={`w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-[8px] text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                 activeTab === key
-                  ? 'bg-gradient-to-r from-[#DFBE76] via-[#C5A059] to-[#9E7B36] text-[#1C1917] font-bold shadow-[0_4px_16px_rgba(197,160,89,0.25)]'
-                  : 'text-[#A8A196] hover:bg-[#1C1917] hover:text-[#FAF8F5]'
+                  ? 'bg-[#682E3B] text-[#FFFCF6] font-bold shadow-sm'
+                  : 'text-[#CFC5B7] hover:bg-[#2B2323] hover:text-[#FFFCF6]'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -431,12 +421,12 @@ export default function MasterDashboard() {
             </button>
           ))}
 
-          <div className="pt-4 border-t border-[#26211C] mt-6">
+          <div className="pt-4 border-t border-[#332A2A] mt-6">
             <Link
               to="/"
-              className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold uppercase tracking-wider text-[#A8A196] hover:bg-[#1C1917] hover:text-[#FAF8F5] transition-colors"
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold uppercase tracking-wider text-[#A8A196] hover:bg-[#211B1B] hover:text-[#E9DCC5] transition-colors"
             >
-              <Eye className="w-4 h-4 text-[#C5A059]" />
+              <Eye className="w-4 h-4 text-[#C16B45]" />
               <span>View Storefront</span>
             </Link>
             <button
@@ -451,47 +441,47 @@ export default function MasterDashboard() {
       </aside>
 
       {/* Main Content Workspace */}
-      <main className="flex-1 ml-64 p-8 sm:p-10 min-h-screen">
+      <main className="flex-1 lg:ml-64 p-4 sm:p-8 lg:p-10 min-h-screen">
         <AnimatePresence mode="wait">
           {/* TAB 1: ADD PRODUCT */}
           {activeTab === 'add' && (
             <motion.div key="add" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <div className="mb-8 pb-4 border-b border-[#EAE3D6] flex items-center justify-between">
+              <div className="mb-8 pb-4 border-b border-[#D5C7B0] flex items-center justify-between">
                 <div>
-                  <p className="text-xs uppercase font-bold tracking-[0.24em] text-[#C5A059] mb-1">
+                  <p className="text-xs uppercase font-bold tracking-[0.24em] text-[#C16B45] mb-1">
                     Catalog Registration
                   </p>
-                  <h1 className="text-3xl font-serif font-medium text-[#1C1917]">
+                  <h1 className="text-3xl font-serif font-medium text-[#211B1B]">
                     Register New Atelier Silhouette
                   </h1>
                 </div>
-                <span className="text-xs text-[#8E867B] font-mono bg-white px-3 py-1.5 rounded-full border border-[#DDD5C7]">
+                <span className="text-xs text-[#645B51] font-mono bg-[#FFFCF6] px-3 py-1.5 rounded-full border border-[#CFC2AC]">
                   Master Admin Clearance
                 </span>
               </div>
 
-              <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-8 sm:p-10 border border-[#E8E2D8] shadow-[0_4px_24px_rgba(28,25,23,0.03)] max-w-3xl space-y-6">
+              <form onSubmit={handleSubmit} className="bg-[#FFFCF6] rounded-3xl p-8 sm:p-10 border border-[#D5C7B0] shadow-[0_4px_24px_rgba(28,25,23,0.03)] max-w-3xl space-y-6">
                 {/* Image upload zone */}
                 <div>
-                  <label className="block text-xs uppercase font-bold tracking-wider text-[#57524A] mb-2.5">
+                  <label className="block text-xs uppercase font-bold tracking-wider text-[#211B1B] mb-2.5">
                     High-Resolution Garment Photography *
                   </label>
                   <div
                     onClick={() => fileInputRef.current?.click()}
-                    className="border-2 border-dashed border-[#DDD5C7] rounded-3xl p-8 text-center cursor-pointer hover:border-[#C5A059] hover:bg-[#FAF8F5] transition-all group bg-[#FCFBF9]"
+                    className="border-2 border-dashed border-[#CFC2AC] rounded-3xl p-8 text-center cursor-pointer hover:border-[#C16B45] hover:bg-[#E9DCC5] transition-all group bg-[#FFFCF6]"
                   >
                     {imagePreview ? (
                       <div className="relative inline-block">
                         <img src={imagePreview} alt="preview" className="w-40 h-52 object-cover rounded-2xl mx-auto shadow-md" />
-                        <span className="text-xs text-[#C5A059] block mt-2 font-medium">Click to choose another photo</span>
+                        <span className="text-xs text-[#C16B45] block mt-2 font-medium">Click to choose another photo</span>
                       </div>
                     ) : (
-                      <div className="text-[#8E867B] group-hover:text-[#57524A] transition-colors py-4">
-                        <div className="w-14 h-14 rounded-2xl bg-[#F4EFEA] border border-[#E2DBD0] flex items-center justify-center mx-auto mb-3 text-[#C5A059]">
+                      <div className="text-[#645B51] group-hover:text-[#211B1B] transition-colors py-4">
+                        <div className="w-14 h-14 rounded-2xl bg-[#F4EDE0] border border-[#CFC2AC] flex items-center justify-center mx-auto mb-3 text-[#C16B45]">
                           <Upload className="w-6 h-6" />
                         </div>
-                        <p className="font-serif text-lg text-[#1C1917]">Select garment image from device</p>
-                        <p className="text-xs text-[#8E867B] mt-1 font-mono">Accepts JPG, PNG, WEBP (Max 5MB)</p>
+                        <p className="font-serif text-lg text-[#211B1B]">Select garment image from device</p>
+                        <p className="text-xs text-[#645B51] mt-1 font-mono">Accepts JPG, PNG, WEBP (Max 5MB)</p>
                       </div>
                     )}
                   </div>
@@ -516,7 +506,7 @@ export default function MasterDashboard() {
                     { label: 'Fabric / Weave *', key: 'fabric', type: 'text', placeholder: 'e.g. 100% Banarasi Silk' },
                   ].map(({ label, key, type, placeholder }) => (
                     <div key={key}>
-                      <label className="block text-xs uppercase font-bold tracking-wider text-[#57524A] mb-1.5">
+                      <label className="block text-xs uppercase font-bold tracking-wider text-[#211B1B] mb-1.5">
                         {label}
                       </label>
                       <input
@@ -526,14 +516,14 @@ export default function MasterDashboard() {
                         placeholder={placeholder}
                         required={label.includes('*')}
                         min={type === 'number' ? 0 : undefined}
-                        className="w-full px-4 py-3 rounded-xl border border-[#DDD5C7] text-sm focus:outline-none focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/15 transition-all text-[#1C1917] bg-[#FAF8F5]"
+                        className="w-full px-4 py-3 rounded-xl border border-[#CFC2AC] text-sm focus:outline-none focus:border-[#C16B45] focus:ring-2 focus:ring-[#C16B45]/15 transition-all text-[#211B1B] bg-[#E9DCC5]"
                       />
                     </div>
                   ))}
                 </div>
 
                 <div>
-                  <label className="block text-xs uppercase font-bold tracking-wider text-[#57524A] mb-1.5">
+                  <label className="block text-xs uppercase font-bold tracking-wider text-[#211B1B] mb-1.5">
                     Atelier Narrative & Specifications *
                   </label>
                   <textarea
@@ -542,31 +532,31 @@ export default function MasterDashboard() {
                     rows={3}
                     placeholder="Provide details on styling, drape, occasion and maintenance..."
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-[#DDD5C7] text-sm focus:outline-none focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/15 transition-all text-[#1C1917] bg-[#FAF8F5] resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-[#CFC2AC] text-sm focus:outline-none focus:border-[#C16B45] focus:ring-2 focus:ring-[#C16B45]/15 transition-all text-[#211B1B] bg-[#E9DCC5] resize-none"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs uppercase font-bold tracking-wider text-[#57524A] mb-1.5">
+                    <label className="block text-xs uppercase font-bold tracking-wider text-[#211B1B] mb-1.5">
                       Target Collection *
                     </label>
                     <select
                       value={form.category}
                       onChange={e => setForm(f => ({ ...f, category: e.target.value }))}
-                      className="w-full px-4 py-3 rounded-xl border border-[#DDD5C7] text-xs font-semibold focus:outline-none focus:border-[#C5A059] bg-[#FAF8F5]"
+                      className="w-full px-4 py-3 rounded-xl border border-[#CFC2AC] text-xs font-semibold focus:outline-none focus:border-[#C16B45] bg-[#E9DCC5]"
                     >
                       {CATEGORIES.map(c => <option key={c}>{c}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs uppercase font-bold tracking-wider text-[#57524A] mb-1.5">
+                    <label className="block text-xs uppercase font-bold tracking-wider text-[#211B1B] mb-1.5">
                       Garment Silhouette *
                     </label>
                     <select
                       value={form.sub_category}
                       onChange={e => setForm(f => ({ ...f, sub_category: e.target.value }))}
-                      className="w-full px-4 py-3 rounded-xl border border-[#DDD5C7] text-xs font-semibold focus:outline-none focus:border-[#C5A059] bg-[#FAF8F5]"
+                      className="w-full px-4 py-3 rounded-xl border border-[#CFC2AC] text-xs font-semibold focus:outline-none focus:border-[#C16B45] bg-[#E9DCC5]"
                     >
                       {SUB_CATEGORIES.map(s => <option key={s}>{s}</option>)}
                     </select>
@@ -574,7 +564,7 @@ export default function MasterDashboard() {
                 </div>
 
                 <div>
-                  <label className="block text-xs uppercase font-bold tracking-wider text-[#57524A] mb-2.5">
+                  <label className="block text-xs uppercase font-bold tracking-wider text-[#211B1B] mb-2.5">
                     Available Sizes in Atelier Inventory
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -585,8 +575,8 @@ export default function MasterDashboard() {
                         onClick={() => toggleSize(size)}
                         className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                           form.sizes_available.includes(size)
-                            ? 'bg-[#1C1917] text-[#DFBE76] shadow-2xs'
-                            : 'border border-[#DDD5C7] bg-[#FAF8F5] text-[#736B61] hover:border-[#1C1917]'
+                            ? 'bg-[#211B1B] text-[#E9DCC5] shadow-2xs'
+                            : 'border border-[#CFC2AC] bg-[#E9DCC5] text-[#645B51] hover:border-[#211B1B]'
                         }`}
                       >
                         {size}
@@ -598,11 +588,11 @@ export default function MasterDashboard() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full bg-[#1C1917] hover:bg-[#2A241F] text-[#DFBE76] font-semibold py-4 rounded-2xl transition-all shadow-[0_4px_20px_rgba(28,25,23,0.15)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 text-xs uppercase tracking-wider"
+                  className="w-full bg-[#211B1B] hover:bg-[#4F212B] text-[#E9DCC5] font-semibold py-4 rounded-2xl transition-all shadow-[0_4px_20px_rgba(28,25,23,0.15)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 text-xs uppercase tracking-wider"
                 >
                   {submitting ? (
                     <>
-                      <motion.div className="w-4 h-4 border-2 border-[#DFBE76]/30 border-t-[#DFBE76] rounded-full" animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} />
+                      <motion.div className="w-4 h-4 border-2 border-[#E9DCC5]/30 border-t-[#E9DCC5] rounded-full" animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} />
                       <span>Transmitting to Database...</span>
                     </>
                   ) : (
@@ -619,69 +609,69 @@ export default function MasterDashboard() {
           {/* TAB 2: ALL PRODUCTS ROSTER */}
           {activeTab === 'products' && (
             <motion.div key="products" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#EAE3D6]">
+              <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#D5C7B0]">
                 <div>
-                  <p className="text-xs uppercase font-bold tracking-[0.24em] text-[#C5A059] mb-1">
+                  <p className="text-xs uppercase font-bold tracking-[0.24em] text-[#C16B45] mb-1">
                     Inventory Overview
                   </p>
-                  <h1 className="text-3xl font-serif font-medium text-[#1C1917]">
+                  <h1 className="text-3xl font-serif font-medium text-[#211B1B]">
                     Atelier Master Roster ({products.length})
                   </h1>
                 </div>
                 <button
                   onClick={fetchProducts}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#DDD5C7] text-xs font-semibold uppercase tracking-wider text-[#1C1917] hover:border-[#C5A059] transition-all shadow-2xs cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFFCF6] border border-[#CFC2AC] text-xs font-semibold uppercase tracking-wider text-[#211B1B] hover:border-[#C16B45] transition-all shadow-2xs cursor-pointer"
                 >
-                  <RefreshCw className="w-3.5 h-3.5 text-[#C5A059]" />
+                  <RefreshCw className="w-3.5 h-3.5 text-[#C16B45]" />
                   <span>Refresh Index</span>
                 </button>
               </div>
 
               {productsLoading ? (
                 <div className="flex items-center justify-center py-24">
-                  <motion.div className="w-8 h-8 border-2 border-[#C5A059]/20 border-t-[#C5A059] rounded-full" animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} />
+                  <motion.div className="w-8 h-8 border-2 border-[#C16B45]/20 border-t-[#C16B45] rounded-full" animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} />
                 </div>
               ) : (
-                <div className="bg-white rounded-3xl border border-[#E8E2D8] shadow-[0_4px_24px_rgba(28,25,23,0.03)] overflow-hidden">
+                <div className="bg-[#FFFCF6] rounded-3xl border border-[#D5C7B0] shadow-[0_4px_24px_rgba(28,25,23,0.03)] overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full">
                       <thead>
-                        <tr className="border-b border-[#F0EAE1] bg-[#FCFBF9]">
+                        <tr className="border-b border-[#E9DCC5] bg-[#FFFCF6]">
                           {['Silhouette', 'Title & SKU', 'Category', 'Price', 'Sizes', 'Status', 'Actions'].map(h => (
-                            <th key={h} className="text-left text-[11px] font-bold uppercase tracking-wider text-[#8E867B] px-5 py-4">{h}</th>
+                            <th key={h} className="text-left text-[11px] font-bold uppercase tracking-wider text-[#645B51] px-5 py-4">{h}</th>
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#F0EAE1]">
+                      <tbody className="divide-y divide-[#E9DCC5]">
                         {products.map(product => (
-                          <motion.tr key={product._id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="hover:bg-[#FAF8F5] transition-colors">
+                          <motion.tr key={product._id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="hover:bg-[#E9DCC5] transition-colors">
                             <td className="px-5 py-4">
-                              <div className="w-12 h-14 rounded-xl overflow-hidden bg-[#F7F4EE] border border-[#E5DFD4]">
+                              <div className="w-12 h-14 rounded-xl overflow-hidden bg-[#E9DCC5] border border-[#E5DFD4]">
                                 {product.image_path ? (
                                   <img src={product.image_path} alt={product.product_name} className="w-full h-full object-cover" />
                                 ) : (
-                                  <div className="w-full h-full flex items-center justify-center text-xs text-[#8E867B]">N/A</div>
+                                  <div className="w-full h-full flex items-center justify-center text-xs text-[#645B51]">N/A</div>
                                 )}
                               </div>
                             </td>
                             <td className="px-5 py-4">
-                              <p className="font-serif font-semibold text-[#1C1917] text-base line-clamp-1">{product.product_name}</p>
-                              <p className="text-[10px] text-[#C5A059] font-mono">{product.product_number}</p>
-                              <p className="text-xs text-[#8E867B]">{product.sub_category} &bull; {product.fabric}</p>
+                              <p className="font-serif font-semibold text-[#211B1B] text-base line-clamp-1">{product.product_name}</p>
+                              <p className="text-[10px] text-[#C16B45] font-mono">{product.product_number}</p>
+                              <p className="text-xs text-[#645B51]">{product.sub_category} &bull; {product.fabric}</p>
                             </td>
                             <td className="px-5 py-4">
-                              <span className="text-[10px] font-bold uppercase tracking-wider bg-[#F4EFEA] border border-[#E5DFD4] text-[#57524A] px-2.5 py-1 rounded-full">
+                              <span className="text-[10px] font-bold uppercase tracking-wider bg-[#F4EDE0] border border-[#E5DFD4] text-[#211B1B] px-2.5 py-1 rounded-full">
                                 {product.category}
                               </span>
                             </td>
-                            <td className="px-5 py-4 font-serif font-bold text-base text-[#1C1917]">{formatPrice(product.price)}</td>
+                            <td className="px-5 py-4 font-serif font-bold text-base text-[#211B1B]">{formatPrice(product.price)}</td>
                             <td className="px-5 py-4">
                               <div className="flex flex-wrap gap-1 max-w-[140px]">
                                 {(product.sizes_available || []).slice(0, 3).map(s => (
-                                  <span key={s} className="text-[9px] font-mono border border-[#E0D7C9] bg-[#FAF8F5] px-1.5 py-0.5 rounded text-[#57524A]">{s}</span>
+                                  <span key={s} className="text-[9px] font-mono border border-[#CFC2AC] bg-[#E9DCC5] px-1.5 py-0.5 rounded text-[#211B1B]">{s}</span>
                                 ))}
                                 {(product.sizes_available || []).length > 3 && (
-                                  <span className="text-[9px] text-[#8E867B]">+{product.sizes_available.length - 3}</span>
+                                  <span className="text-[9px] text-[#645B51]">+{product.sizes_available.length - 3}</span>
                                 )}
                               </div>
                             </td>
@@ -698,7 +688,7 @@ export default function MasterDashboard() {
                               <div className="flex items-center gap-1">
                                 <button
                                   onClick={() => setEditTarget(product)}
-                                  className="p-2 hover:bg-[#FAF8F5] rounded-xl text-[#57524A] hover:text-[#C5A059] transition-colors cursor-pointer"
+                                  className="p-2 hover:bg-[#E9DCC5] rounded-xl text-[#211B1B] hover:text-[#C16B45] transition-colors cursor-pointer"
                                   title="Edit Garment"
                                 >
                                   <Edit2 className="w-4 h-4" />
@@ -717,8 +707,8 @@ export default function MasterDashboard() {
                       </tbody>
                     </table>
                     {products.length === 0 && (
-                      <div className="text-center py-20 text-[#8E867B]">
-                        <Package className="w-12 h-12 mx-auto mb-3 opacity-40 text-[#C5A059]" />
+                      <div className="text-center py-20 text-[#645B51]">
+                        <Package className="w-12 h-12 mx-auto mb-3 opacity-40 text-[#C16B45]" />
                         <p className="font-serif text-lg">No garments indexed in database yet.</p>
                       </div>
                     )}
@@ -731,11 +721,11 @@ export default function MasterDashboard() {
           {/* TAB 3: STATS */}
           {activeTab === 'stats' && (
             <motion.div key="stats" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <div className="mb-8 pb-4 border-b border-[#EAE3D6]">
-                <p className="text-xs uppercase font-bold tracking-[0.24em] text-[#C5A059] mb-1">
+              <div className="mb-8 pb-4 border-b border-[#D5C7B0]">
+                <p className="text-xs uppercase font-bold tracking-[0.24em] text-[#C16B45] mb-1">
                   Atelier Metrics
                 </p>
-                <h1 className="text-3xl font-serif font-medium text-[#1C1917]">
+                <h1 className="text-3xl font-serif font-medium text-[#211B1B]">
                   Executive Analytics & Performance
                 </h1>
               </div>
@@ -750,20 +740,20 @@ export default function MasterDashboard() {
 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {/* By Category */}
-                    <div className="bg-white rounded-3xl p-8 border border-[#E8E2D8] shadow-[0_4px_24px_rgba(28,25,23,0.03)]">
-                      <h2 className="font-serif font-semibold text-xl text-[#1C1917] mb-6">
+                    <div className="bg-[#FFFCF6] rounded-3xl p-8 border border-[#D5C7B0] shadow-[0_4px_24px_rgba(28,25,23,0.03)]">
+                      <h2 className="font-serif font-semibold text-xl text-[#211B1B] mb-6">
                         Distribution by Collection
                       </h2>
                       <div className="space-y-4">
                         {stats.byCategory.map(cat => (
                           <div key={cat._id} className="space-y-1.5">
-                            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#57524A]">
+                            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#211B1B]">
                               <span>{cat._id}</span>
-                              <span className="font-mono text-[#1C1917]">{cat.count} items</span>
+                              <span className="font-mono text-[#211B1B]">{cat.count} items</span>
                             </div>
-                            <div className="w-full bg-[#FAF8F5] rounded-full h-2.5 overflow-hidden border border-[#EAE3D6]">
+                            <div className="w-full bg-[#E9DCC5] rounded-full h-2.5 overflow-hidden border border-[#D5C7B0]">
                               <div
-                                className="bg-gradient-to-r from-[#DFBE76] to-[#C5A059] h-full rounded-full transition-all duration-500"
+                                className="bg-gradient-to-r from-[#E9DCC5] to-[#C16B45] h-full rounded-full transition-all duration-500"
                                 style={{ width: `${(cat.count / (stats.summary.total || 1)) * 100}%` }}
                               />
                             </div>
@@ -773,23 +763,23 @@ export default function MasterDashboard() {
                     </div>
 
                     {/* Recent Items */}
-                    <div className="bg-white rounded-3xl p-8 border border-[#E8E2D8] shadow-[0_4px_24px_rgba(28,25,23,0.03)]">
-                      <h2 className="font-serif font-semibold text-xl text-[#1C1917] mb-6">
+                    <div className="bg-[#FFFCF6] rounded-3xl p-8 border border-[#D5C7B0] shadow-[0_4px_24px_rgba(28,25,23,0.03)]">
+                      <h2 className="font-serif font-semibold text-xl text-[#211B1B] mb-6">
                         Recently Registered Silhouettes
                       </h2>
                       <div className="space-y-3">
                         {stats.recentProducts.map(p => (
-                          <div key={p._id} className="flex items-center gap-3.5 p-2 rounded-2xl hover:bg-[#FAF8F5] transition-colors">
-                            <div className="w-11 h-13 rounded-xl overflow-hidden bg-[#F7F4EE] border border-[#E2DBD0] flex-shrink-0">
+                          <div key={p._id} className="flex items-center gap-3.5 p-2 rounded-2xl hover:bg-[#E9DCC5] transition-colors">
+                            <div className="w-11 h-13 rounded-xl overflow-hidden bg-[#E9DCC5] border border-[#CFC2AC] flex-shrink-0">
                               {p.image_path ? (
                                 <img src={p.image_path} alt={p.product_name} className="w-full h-full object-cover" />
                               ) : (
-                                <div className="w-full h-full flex items-center justify-center text-xs text-[#8E867B]">Luxe</div>
+                                <div className="w-full h-full flex items-center justify-center text-xs text-[#645B51]">Luxe</div>
                               )}
                             </div>
                             <div className="flex-1 min-w-0">
-                              <p className="font-serif font-medium text-[#1C1917] text-sm truncate">{p.product_name}</p>
-                              <p className="text-xs text-[#8E867B]">{p.category} &bull; <span className="font-mono text-[#C5A059]">{formatPrice(p.price)}</span></p>
+                              <p className="font-serif font-medium text-[#211B1B] text-sm truncate">{p.product_name}</p>
+                              <p className="text-xs text-[#645B51]">{p.category} &bull; <span className="font-mono text-[#C16B45]">{formatPrice(p.price)}</span></p>
                             </div>
                           </div>
                         ))}
@@ -799,7 +789,7 @@ export default function MasterDashboard() {
                 </div>
               ) : (
                 <div className="flex items-center justify-center py-24">
-                  <motion.div className="w-8 h-8 border-2 border-[#C5A059]/20 border-t-[#C5A059] rounded-full" animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} />
+                  <motion.div className="w-8 h-8 border-2 border-[#C16B45]/20 border-t-[#C16B45] rounded-full" animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} />
                 </div>
               )}
             </motion.div>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="72" viewBox="0 0 1200 72" fill="none" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="silkGrad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#682E3B" stop-opacity="0.1"/>
+      <stop offset="35%" stop-color="#682E3B" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#C16B45" stop-opacity="0.55"/>
+      <stop offset="80%" stop-color="#682E3B" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#682E3B" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 36C120 12 240 60 360 36C480 12 600 60 720 36C840 12 960 60 1080 36C1140 24 1175 30 1200 36" stroke="url(#silkGrad)" stroke-width="1.4"/>
+  <path d="M0 44C120 20 240 66 360 44C480 20 600 66 720 44C840 20 960 66 1080 44C1140 32 1175 38 1200 44" stroke="#682E3B" stroke-opacity="0.22" stroke-width="0.9"/>
+  <path d="M0 28C120 4 240 52 360 28C480 4 600 52 720 28C840 4 960 52 1080 28C1140 16 1175 22 1200 28" stroke="#C16B45" stroke-opacity="0.24" stroke-width="0.75" stroke-dasharray="5 5"/>
+</svg>
+

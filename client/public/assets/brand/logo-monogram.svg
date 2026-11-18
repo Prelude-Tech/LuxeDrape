@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none">
+  <!-- Intertwined LD monogram inspired by flowing saree pleats -->
+  <circle cx="80" cy="80" r="68" stroke="#682E3B" stroke-opacity="0.22" stroke-width="1.25"/>
+  <!-- Flowing L stem & draped foot -->
+  <path d="M44 36V112C44 117 48 120 54 120H94" stroke="#682E3B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Silk pleat ribbon weaving through L into D curve -->
+  <path d="M62 42H84C108 42 122 57 122 80C122 103 108 118 84 118H66" stroke="#682E3B" stroke-width="4.25" stroke-linecap="round"/>
+  <path d="M68 38C68 68 70 96 62 124" stroke="#C16B45" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Atelier 4-point star sparkle -->
+  <path d="M92 64C92 71 95.5 74.5 102.5 74.5C95.5 74.5 92 78 92 85C92 78 88.5 74.5 81.5 74.5C88.5 74.5 92 71 92 64Z" fill="#C16B45"/>
+</svg>
+

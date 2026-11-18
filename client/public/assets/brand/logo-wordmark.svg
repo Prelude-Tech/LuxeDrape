@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="84" viewBox="0 0 390 84" fill="none">
+  <!-- Flowing silk fold symbol lockup -->
+  <path d="M12 62C12 42 23 23 35 16C28 30 29 48 18 62H12Z" fill="#682E3B"/>
+  <path d="M24 63C28 43 38 26 54 17C46 33 46 50 34 63H24Z" fill="#682E3B" fill-opacity="0.72"/>
+  <path d="M39 63C42.5 48 49.5 36 56.5 30C54 43.5 50.5 54.5 45 63H39Z" fill="#C16B45"/>
+  <!-- Vertical hairline separator -->
+  <line x1="70" y1="18" x2="70" y2="66" stroke="#682E3B" stroke-opacity="0.28" stroke-width="1"/>
+  <!-- Custom Editorial Serif Wordmark: LUXE Drape -->
+  <text x="86" y="55" fill="#682E3B" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="46" letter-spacing="3.5">LUXE<tspan font-style="italic" fill="#211B1B">Drape</tspan></text>
+  <!-- Tightly anchored 4-point atelier star sparkle -->
+  <path d="M366 22C366 27 368.5 29.5 373.5 29.5C368.5 29.5 366 32 366 37C366 32 363.5 29.5 358.5 29.5C363.5 29.5 366 27 366 22Z" fill="#C16B45"/>
+</svg>

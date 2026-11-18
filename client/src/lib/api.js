@@ -16,9 +16,15 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      const isAuthCheck = error.config?.url?.includes('/auth/me') || error.config?.url?.includes('/auth/login')
+      const reqUrl = error.config?.url || ''
+      const isAuthCheck = reqUrl.includes('/auth/me') || reqUrl.includes('/auth/login')
+      const isCustomerOrPublic =
+        reqUrl.includes('/customer/') ||
+        reqUrl.includes('/orders/') ||
+        reqUrl.includes('/bookings/')
+      const isAdminArea = window.location.pathname.startsWith('/admin')
       const isOnLoginPage = window.location.pathname.startsWith('/admin/login')
-      if (!isAuthCheck && !isOnLoginPage) {
+      if (!isAuthCheck && !isCustomerOrPublic && isAdminArea && !isOnLoginPage) {
         window.location.href = '/admin/login'
       }
     }

@@ -8,4 +8,6 @@ Thumbs.db
 *.log
 server/public/uploads/*
 !server/public/uploads/.gitkeep
+brag-output/
+brag-output-*/
 

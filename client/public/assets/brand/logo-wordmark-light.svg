@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="84" viewBox="0 0 390 84" fill="none">
+  <path d="M12 62C12 42 23 23 35 16C28 30 29 48 18 62H12Z" fill="#E9DCC5"/>
+  <path d="M24 63C28 43 38 26 54 17C46 33 46 50 34 63H24Z" fill="#FFFCF6" fill-opacity="0.82"/>
+  <path d="M39 63C42.5 48 49.5 36 56.5 30C54 43.5 50.5 54.5 45 63H39Z" fill="#C16B45"/>
+  <line x1="70" y1="18" x2="70" y2="66" stroke="#E9DCC5" stroke-opacity="0.32" stroke-width="1"/>
+  <text x="86" y="55" fill="#FFFCF6" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="46" letter-spacing="3.5">LUXE<tspan font-style="italic" fill="#E9DCC5">Drape</tspan></text>
+  <path d="M366 22C366 27 368.5 29.5 373.5 29.5C368.5 29.5 366 32 366 37C366 32 363.5 29.5 358.5 29.5C363.5 29.5 366 27 366 22Z" fill="#C16B45"/>
+</svg>

@@ -4,6 +4,7 @@ import { Package, LogOut, Sparkles, Trash2, Eye, ShieldAlert, BarChart3, Refresh
 import toast from 'react-hot-toast'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
+import SeoHead from '../../components/seo/SeoHead'
 import api from '../../lib/api'
 import { notifyCatalogUpdated } from '../../lib/broadcast'
 
@@ -11,22 +12,22 @@ const formatPrice = (p) => new Intl.NumberFormat('en-IN', { style: 'currency', c
 
 function ConfirmModal({ message, onConfirm, onCancel }) {
   return (
-    <div className="fixed inset-0 bg-[#141210]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-[#211B1B]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
-        className="bg-white rounded-3xl p-8 max-w-sm w-full border border-[#E8E2D8] shadow-2xl"
+        className="bg-[#FFFCF6] rounded-3xl p-8 max-w-sm w-full border border-[#D5C7B0] shadow-2xl"
       >
         <div className="w-12 h-12 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center mb-4 text-red-600">
           <Trash2 className="w-6 h-6" />
         </div>
-        <h3 className="font-serif font-semibold text-xl text-[#1C1917] mb-2">Confirm Archival</h3>
-        <p className="text-[#736B61] text-xs leading-relaxed mb-6">{message}</p>
+        <h3 className="font-serif font-semibold text-xl text-[#211B1B] mb-2">Confirm Archival</h3>
+        <p className="text-[#645B51] text-xs leading-relaxed mb-6">{message}</p>
         <div className="flex gap-3">
           <button
             onClick={onCancel}
-            className="flex-1 px-4 py-2.5 rounded-xl border border-[#DDD5C7] text-xs uppercase tracking-wider font-semibold text-[#57524A] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+            className="flex-1 px-4 py-2.5 rounded-xl border border-[#CFC2AC] text-xs uppercase tracking-wider font-semibold text-[#211B1B] hover:bg-[#E9DCC5] transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -87,37 +88,26 @@ export default function SecondaryDashboard() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex">
+    <div className="min-h-screen bg-[#E9DCC5] flex flex-col lg:flex-row">
+      <SeoHead title="Curator Moderation Desk" path="/admin/secondary" noIndex />
       {/* Sidebar */}
-      <aside className="w-64 bg-[#141210] text-[#FAF8F5] flex flex-col min-h-screen fixed left-0 top-0 bottom-0 z-30 border-r border-[#26211C]">
-        <div className="p-6 border-b border-[#26211C]">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#DFBE76] via-[#C5A059] to-[#9E7B36] p-[1px]">
-              <div className="w-full h-full bg-[#1C1917] rounded-[11px] flex items-center justify-center">
-                <Sparkles className="w-4 h-4 text-[#DFBE76]" />
-              </div>
-            </div>
-            <div>
-              <span className="font-serif font-semibold text-lg tracking-wider block leading-tight">
-                LUXE <span className="italic font-normal text-[#C5A059]">DRAPE</span>
-              </span>
-              <span className="text-[9px] uppercase tracking-[0.24em] text-[#8E867B] block font-medium">
-                Admin Console
-              </span>
-            </div>
-          </div>
+      <aside className="w-full lg:w-64 bg-[#211B1B] text-[#E9DCC5] flex flex-col lg:min-h-screen lg:fixed lg:left-0 lg:top-0 lg:bottom-0 z-30 border-b lg:border-b-0 lg:border-r border-[#332A2A]">
+        <div className="p-6 border-b border-[#332A2A]">
+          <Link to="/" className="inline-block">
+            <img src="/assets/brand/logo-wordmark-light.svg" alt="LuxeDrape" className="h-8 w-auto" />
+          </Link>
 
-          <div className="mt-5 p-3 rounded-2xl bg-[#1C1917] border border-[#2F2923]">
-            <p className="text-[10px] uppercase font-bold tracking-wider text-[#A8A196]">Logged In Operator</p>
-            <p className="font-semibold text-sm text-[#FAF8F5] truncate">{user?.username}</p>
-            <div className="inline-flex items-center gap-1.5 mt-1.5 px-2 py-0.5 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-300 text-[10px] font-bold uppercase tracking-wider">
+          <div className="mt-5 p-3 rounded-[10px] bg-[#2B2323] border border-[#332A2A]">
+            <p className="text-[10px] uppercase font-bold tracking-wider text-[#E2A284]">Logged In Operator</p>
+            <p className="font-semibold text-sm text-[#FFFCF6] truncate">{user?.username}</p>
+            <div className="inline-flex items-center gap-1.5 mt-1.5 px-2 py-0.5 rounded-[4px] bg-[#682E3B] border border-[#E9DCC5]/25 text-[#FFFCF6] text-[10px] font-bold uppercase tracking-wider">
               Secondary Admin
             </div>
           </div>
 
-          <div className="mt-3 bg-amber-500/10 border border-amber-500/25 rounded-2xl p-3 flex items-start gap-2.5">
-            <ShieldAlert className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
-            <p className="text-[11px] text-amber-200/90 leading-tight">
+          <div className="mt-3 bg-[#2B2323] border border-[#C16B45]/35 rounded-[10px] p-3 flex items-start gap-2.5">
+            <ShieldAlert className="w-4 h-4 text-[#E2A284] flex-shrink-0 mt-0.5" />
+            <p className="text-[11px] text-[#CFC5B7] leading-tight">
               Scope: Read and Delete only. Creation &amp; modifications restricted to Master.
             </p>
           </div>
@@ -128,10 +118,10 @@ export default function SecondaryDashboard() {
             <button
               key={key}
               onClick={() => setActiveTab(key)}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+              className={`w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-[8px] text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                 activeTab === key
-                  ? 'bg-gradient-to-r from-[#DFBE76] via-[#C5A059] to-[#9E7B36] text-[#1C1917] font-bold shadow-[0_4px_16px_rgba(197,160,89,0.25)]'
-                  : 'text-[#A8A196] hover:bg-[#1C1917] hover:text-[#FAF8F5]'
+                  ? 'bg-[#682E3B] text-[#FFFCF6] font-bold shadow-sm'
+                  : 'text-[#CFC5B7] hover:bg-[#2B2323] hover:text-[#FFFCF6]'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -139,12 +129,12 @@ export default function SecondaryDashboard() {
             </button>
           ))}
 
-          <div className="pt-4 border-t border-[#26211C] mt-6">
+          <div className="pt-4 border-t border-[#332A2A] mt-6">
             <Link
               to="/"
-              className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold uppercase tracking-wider text-[#A8A196] hover:bg-[#1C1917] hover:text-[#FAF8F5] transition-colors"
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold uppercase tracking-wider text-[#A8A196] hover:bg-[#211B1B] hover:text-[#E9DCC5] transition-colors"
             >
-              <Eye className="w-4 h-4 text-[#C5A059]" />
+              <Eye className="w-4 h-4 text-[#C16B45]" />
               <span>View Storefront</span>
             </Link>
             <button
@@ -159,73 +149,73 @@ export default function SecondaryDashboard() {
       </aside>
 
       {/* Main Content Workspace */}
-      <main className="flex-1 ml-64 p-8 sm:p-10 min-h-screen">
+      <main className="flex-1 lg:ml-64 p-4 sm:p-8 lg:p-10 min-h-screen">
         <AnimatePresence mode="wait">
           {activeTab === 'products' && (
             <motion.div key="products" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#EAE3D6]">
+              <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#D5C7B0]">
                 <div>
-                  <p className="text-xs uppercase font-bold tracking-[0.24em] text-[#C5A059] mb-1">
+                  <p className="text-xs uppercase font-bold tracking-[0.24em] text-[#C16B45] mb-1">
                     Catalog Inspection & Maintenance
                   </p>
-                  <h1 className="text-3xl font-serif font-medium text-[#1C1917]">
+                  <h1 className="text-3xl font-serif font-medium text-[#211B1B]">
                     Catalog Roster ({products.length})
                   </h1>
                 </div>
                 <button
                   onClick={fetchProducts}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#DDD5C7] text-xs font-semibold uppercase tracking-wider text-[#1C1917] hover:border-[#C5A059] transition-all shadow-2xs cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFFCF6] border border-[#CFC2AC] text-xs font-semibold uppercase tracking-wider text-[#211B1B] hover:border-[#C16B45] transition-all shadow-2xs cursor-pointer"
                 >
-                  <RefreshCw className="w-3.5 h-3.5 text-[#C5A059]" />
+                  <RefreshCw className="w-3.5 h-3.5 text-[#C16B45]" />
                   <span>Refresh Index</span>
                 </button>
               </div>
 
               {loading ? (
                 <div className="flex items-center justify-center py-24">
-                  <motion.div className="w-8 h-8 border-2 border-[#C5A059]/20 border-t-[#C5A059] rounded-full" animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} />
+                  <motion.div className="w-8 h-8 border-2 border-[#C16B45]/20 border-t-[#C16B45] rounded-full" animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} />
                 </div>
               ) : (
-                <div className="bg-white rounded-3xl border border-[#E8E2D8] shadow-[0_4px_24px_rgba(28,25,23,0.03)] overflow-hidden">
+                <div className="bg-[#FFFCF6] rounded-3xl border border-[#D5C7B0] shadow-[0_4px_24px_rgba(28,25,23,0.03)] overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full">
                       <thead>
-                        <tr className="border-b border-[#F0EAE1] bg-[#FCFBF9]">
+                        <tr className="border-b border-[#E9DCC5] bg-[#FFFCF6]">
                           {['Silhouette', 'Title & SKU', 'Category', 'Price', 'Sizes', 'Status', 'Action'].map(h => (
-                            <th key={h} className="text-left text-[11px] font-bold uppercase tracking-wider text-[#8E867B] px-5 py-4">{h}</th>
+                            <th key={h} className="text-left text-[11px] font-bold uppercase tracking-wider text-[#645B51] px-5 py-4">{h}</th>
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#F0EAE1]">
+                      <tbody className="divide-y divide-[#E9DCC5]">
                         {products.map(product => (
-                          <motion.tr key={product._id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="hover:bg-[#FAF8F5] transition-colors">
+                          <motion.tr key={product._id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="hover:bg-[#E9DCC5] transition-colors">
                             <td className="px-5 py-4">
-                              <div className="w-12 h-14 rounded-xl overflow-hidden bg-[#F7F4EE] border border-[#E5DFD4]">
+                              <div className="w-12 h-14 rounded-xl overflow-hidden bg-[#E9DCC5] border border-[#E5DFD4]">
                                 {product.image_path ? (
                                   <img src={product.image_path} alt={product.product_name} className="w-full h-full object-cover" />
                                 ) : (
-                                  <div className="w-full h-full flex items-center justify-center text-xs text-[#8E867B]">N/A</div>
+                                  <div className="w-full h-full flex items-center justify-center text-xs text-[#645B51]">N/A</div>
                                 )}
                               </div>
                             </td>
                             <td className="px-5 py-4">
-                              <p className="font-serif font-semibold text-[#1C1917] text-base line-clamp-1">{product.product_name}</p>
-                              <p className="text-[10px] text-[#C5A059] font-mono">{product.product_number}</p>
-                              <p className="text-xs text-[#8E867B]">{product.sub_category} &bull; {product.fabric}</p>
+                              <p className="font-serif font-semibold text-[#211B1B] text-base line-clamp-1">{product.product_name}</p>
+                              <p className="text-[10px] text-[#C16B45] font-mono">{product.product_number}</p>
+                              <p className="text-xs text-[#645B51]">{product.sub_category} &bull; {product.fabric}</p>
                             </td>
                             <td className="px-5 py-4">
-                              <span className="text-[10px] font-bold uppercase tracking-wider bg-[#F4EFEA] border border-[#E5DFD4] text-[#57524A] px-2.5 py-1 rounded-full">
+                              <span className="text-[10px] font-bold uppercase tracking-wider bg-[#F4EDE0] border border-[#E5DFD4] text-[#211B1B] px-2.5 py-1 rounded-full">
                                 {product.category}
                               </span>
                             </td>
-                            <td className="px-5 py-4 font-serif font-bold text-base text-[#1C1917]">{formatPrice(product.price)}</td>
+                            <td className="px-5 py-4 font-serif font-bold text-base text-[#211B1B]">{formatPrice(product.price)}</td>
                             <td className="px-5 py-4">
                               <div className="flex flex-wrap gap-1 max-w-[140px]">
                                 {(product.sizes_available || []).slice(0, 3).map(s => (
-                                  <span key={s} className="text-[9px] font-mono border border-[#E0D7C9] bg-[#FAF8F5] px-1.5 py-0.5 rounded text-[#57524A]">{s}</span>
+                                  <span key={s} className="text-[9px] font-mono border border-[#CFC2AC] bg-[#E9DCC5] px-1.5 py-0.5 rounded text-[#211B1B]">{s}</span>
                                 ))}
                                 {(product.sizes_available || []).length > 3 && (
-                                  <span className="text-[9px] text-[#8E867B]">+{product.sizes_available.length - 3}</span>
+                                  <span className="text-[9px] text-[#645B51]">+{product.sizes_available.length - 3}</span>
                                 )}
                               </div>
                             </td>
@@ -252,8 +242,8 @@ export default function SecondaryDashboard() {
                       </tbody>
                     </table>
                     {products.length === 0 && (
-                      <div className="text-center py-20 text-[#8E867B]">
-                        <Package className="w-12 h-12 mx-auto mb-3 opacity-40 text-[#C5A059]" />
+                      <div className="text-center py-20 text-[#645B51]">
+                        <Package className="w-12 h-12 mx-auto mb-3 opacity-40 text-[#C16B45]" />
                         <p className="font-serif text-lg">No garments indexed in catalog.</p>
                       </div>
                     )}
@@ -265,11 +255,11 @@ export default function SecondaryDashboard() {
 
           {activeTab === 'stats' && (
             <motion.div key="stats" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <div className="mb-8 pb-4 border-b border-[#EAE3D6]">
-                <p className="text-xs uppercase font-bold tracking-[0.24em] text-[#C5A059] mb-1">
+              <div className="mb-8 pb-4 border-b border-[#D5C7B0]">
+                <p className="text-xs uppercase font-bold tracking-[0.24em] text-[#C16B45] mb-1">
                   Atelier Metrics
                 </p>
-                <h1 className="text-3xl font-serif font-medium text-[#1C1917]">
+                <h1 className="text-3xl font-serif font-medium text-[#211B1B]">
                   Inventory Analytics
                 </h1>
               </div>
@@ -277,28 +267,28 @@ export default function SecondaryDashboard() {
               {stats ? (
                 <div className="space-y-8">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                    <div className="bg-white rounded-3xl p-6 border border-[#EBE5DC] shadow-sm flex items-center justify-between">
+                    <div className="bg-[#FFFCF6] rounded-3xl p-6 border border-[#D5C7B0] shadow-sm flex items-center justify-between">
                       <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E867B] mb-1">Total Items</p>
-                        <p className="text-3xl font-serif font-bold text-[#1C1917]">{stats.summary.total}</p>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#645B51] mb-1">Total Items</p>
+                        <p className="text-3xl font-serif font-bold text-[#211B1B]">{stats.summary.total}</p>
                       </div>
-                      <div className="w-12 h-12 rounded-2xl bg-[#1C1917] text-[#DFBE76] flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-2xl bg-[#211B1B] text-[#E9DCC5] flex items-center justify-center">
                         <Package className="w-6 h-6" />
                       </div>
                     </div>
-                    <div className="bg-white rounded-3xl p-6 border border-[#EBE5DC] shadow-sm flex items-center justify-between">
+                    <div className="bg-[#FFFCF6] rounded-3xl p-6 border border-[#D5C7B0] shadow-sm flex items-center justify-between">
                       <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E867B] mb-1">Active Catalog</p>
-                        <p className="text-3xl font-serif font-bold text-[#1C1917]">{stats.summary.active}</p>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#645B51] mb-1">Active Catalog</p>
+                        <p className="text-3xl font-serif font-bold text-[#211B1B]">{stats.summary.active}</p>
                       </div>
                       <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center">
                         <CheckCircle2 className="w-6 h-6" />
                       </div>
                     </div>
-                    <div className="bg-white rounded-3xl p-6 border border-[#EBE5DC] shadow-sm flex items-center justify-between">
+                    <div className="bg-[#FFFCF6] rounded-3xl p-6 border border-[#D5C7B0] shadow-sm flex items-center justify-between">
                       <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E867B] mb-1">Archived</p>
-                        <p className="text-3xl font-serif font-bold text-[#1C1917]">{stats.summary.inactive}</p>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#645B51] mb-1">Archived</p>
+                        <p className="text-3xl font-serif font-bold text-[#211B1B]">{stats.summary.inactive}</p>
                       </div>
                       <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center">
                         <AlertCircle className="w-6 h-6" />
@@ -306,20 +296,20 @@ export default function SecondaryDashboard() {
                     </div>
                   </div>
 
-                  <div className="bg-white rounded-3xl p-8 border border-[#E8E2D8] shadow-sm">
-                    <h2 className="font-serif font-semibold text-xl text-[#1C1917] mb-6">
+                  <div className="bg-[#FFFCF6] rounded-3xl p-8 border border-[#D5C7B0] shadow-sm">
+                    <h2 className="font-serif font-semibold text-xl text-[#211B1B] mb-6">
                       Distribution by Collection
                     </h2>
                     <div className="space-y-4">
                       {stats.byCategory.map(cat => (
                         <div key={cat._id} className="space-y-1.5">
-                          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#57524A]">
+                          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#211B1B]">
                             <span>{cat._id}</span>
-                            <span className="font-mono text-[#1C1917]">{cat.count} items</span>
+                            <span className="font-mono text-[#211B1B]">{cat.count} items</span>
                           </div>
-                          <div className="w-full bg-[#FAF8F5] rounded-full h-2.5 overflow-hidden border border-[#EAE3D6]">
+                          <div className="w-full bg-[#E9DCC5] rounded-full h-2.5 overflow-hidden border border-[#D5C7B0]">
                             <div
-                              className="bg-gradient-to-r from-[#DFBE76] to-[#C5A059] h-full rounded-full"
+                              className="bg-gradient-to-r from-[#E9DCC5] to-[#C16B45] h-full rounded-full"
                               style={{ width: `${(cat.count / (stats.summary.total || 1)) * 100}%` }}
                             />
                           </div>
@@ -330,7 +320,7 @@ export default function SecondaryDashboard() {
                 </div>
               ) : (
                 <div className="flex items-center justify-center py-20">
-                  <motion.div className="w-8 h-8 border-2 border-[#C5A059]/20 border-t-[#C5A059] rounded-full" animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} />
+                  <motion.div className="w-8 h-8 border-2 border-[#C16B45]/20 border-t-[#C16B45] rounded-full" animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} />
                 </div>
               )}
             </motion.div>

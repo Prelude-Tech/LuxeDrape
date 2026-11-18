@@ -1,0 +1,547 @@
+/* ==========================================================================
+   LuxeDrape Tactile Interface Component Library — CSS (Part 5)
+   Tactile silk finish across buttons, inputs, cards, tabs, modals, drawers & loaders.
+   Rules:
+   - Minimum 44px touch targets on interactive controls
+   - Avoid excessive pill shapes; use architectural 6px–12px radii & stitched selvedge edges
+   - Never place heavy textures behind readable input text
+   - Touch-friendly active states paired with hover effects
+   ========================================================================== */
+
+/* ── 1. Tactile Silk Buttons (Default, Hover, Focus, Pressed, Disabled, Loading) ── */
+.ld-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  border: 1px solid transparent;
+  transition:
+    transform 140ms var(--ease-silk),
+    box-shadow var(--dur-base) var(--ease-silk),
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+/* Travelling satin sheen layer (hover & touch active) */
+.ld-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 252, 246, 0) 32%,
+    rgba(255, 252, 246, 0.24) 50%,
+    rgba(255, 252, 246, 0) 68%,
+    transparent 100%
+  );
+  transform: translateX(-115%);
+  transition: transform 520ms var(--ease-silk);
+}
+
+.ld-btn:hover:not(:disabled):not([aria-disabled="true"])::after,
+.ld-btn:active:not(:disabled):not([aria-disabled="true"])::after {
+  transform: translateX(115%);
+}
+
+/* Pressed fabric compression */
+.ld-btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(1px) scale(0.988);
+}
+
+/* Visible accessible focus ring */
+.ld-btn:focus-visible {
+  outline: 2px solid var(--ld-copper);
+  outline-offset: 3px;
+}
+
+/* Disabled & Loading states */
+.ld-btn:disabled,
+.ld-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.ld-btn[data-loading="true"] {
+  cursor: wait;
+  pointer-events: none;
+}
+
+/* Button Variant: Primary (Mulberry Satin) */
+.ld-btn--primary {
+  background-color: var(--ld-mulberry);
+  background-image: linear-gradient(165deg, rgba(255, 252, 246, 0.08) 0%, transparent 48%, rgba(33, 27, 27, 0.14) 100%);
+  border-color: var(--ld-mulberry-deep);
+  color: var(--ld-soft-white);
+  box-shadow: var(--shadow-satin), 0 6px 18px -6px rgba(104, 46, 59, 0.42);
+}
+.ld-btn--primary:hover:not(:disabled) {
+  background-color: var(--ld-mulberry-deep);
+  box-shadow: var(--shadow-satin), 0 10px 24px -6px rgba(104, 46, 59, 0.5);
+}
+.ld-btn--primary:active:not(:disabled) {
+  box-shadow: inset 0 2px 6px rgba(33, 27, 27, 0.42), inset 0 1px 0 rgba(255, 252, 246, 0.12);
+}
+
+/* Button Variant: Secondary (Ivory Woven Texture) */
+.ld-btn--secondary {
+  background-color: var(--ld-ivory);
+  background-image: url("/assets/svg/woven-grain.svg");
+  background-size: 48px 48px;
+  border-color: var(--ld-mulberry);
+  color: var(--ld-mulberry);
+  box-shadow: var(--shadow-satin), 0 4px 12px -4px rgba(33, 27, 27, 0.12);
+}
+.ld-btn--secondary:hover:not(:disabled) {
+  background-color: var(--ld-ivory-tint);
+  border-color: var(--ld-mulberry-deep);
+  color: var(--ld-mulberry-deep);
+}
+.ld-btn--secondary:active:not(:disabled) {
+  background-color: var(--ld-ivory-warm);
+  box-shadow: var(--shadow-recessed);
+}
+
+/* Button Variant: Accent (Burnt Copper Satin — AA verified with #FFFCF6 via subtle deep base) */
+.ld-btn--accent {
+  background-color: var(--ld-copper-deep);
+  background-image: linear-gradient(160deg, rgba(193, 107, 69, 0.88) 0%, rgba(150, 72, 39, 0.96) 70%);
+  border-color: #7D3B1E;
+  color: var(--ld-soft-white);
+  box-shadow: var(--shadow-satin), 0 6px 18px -6px rgba(150, 72, 39, 0.42);
+}
+.ld-btn--accent:hover:not(:disabled) {
+  background-color: #823C1E;
+  box-shadow: var(--shadow-satin), 0 10px 22px -6px rgba(150, 72, 39, 0.5);
+}
+.ld-btn--accent:active:not(:disabled) {
+  box-shadow: inset 0 2px 6px rgba(33, 27, 27, 0.36);
+}
+
+/* Button Variant: Outline (Dusty Rose Border + Soft Silk Sheen) */
+.ld-btn--outline {
+  background-color: transparent;
+  border-color: var(--ld-dusty-rose);
+  color: var(--surface-heading);
+}
+.ld-btn--outline:hover:not(:disabled),
+.ld-btn--outline:active:not(:disabled) {
+  background-color: rgba(185, 130, 131, 0.14);
+  border-color: var(--ld-mulberry);
+  box-shadow: var(--shadow-satin);
+}
+[data-surface="dark"] .ld-btn--outline,
+.ld-surface-dark .ld-btn--outline,
+[data-surface="mulberry"] .ld-btn--outline,
+.ld-surface-mulberry .ld-btn--outline {
+  color: var(--ld-soft-white);
+  border-color: var(--ld-dusty-rose);
+}
+[data-surface="dark"] .ld-btn--outline:hover:not(:disabled),
+.ld-surface-dark .ld-btn--outline:hover:not(:disabled) {
+  background-color: rgba(185, 130, 131, 0.18);
+  border-color: var(--ld-ivory);
+}
+
+/* ── 2. Navigation Links with Pleat Indicator ─────────────────────────────── */
+.ld-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--surface-ink);
+  transition: color var(--dur-fast) ease;
+}
+
+.ld-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ld-mulberry) 0%, var(--ld-copper) 65%, var(--ld-mulberry) 100%);
+  transform: scaleX(0) skewX(-18deg);
+  transform-origin: left center;
+  transition: transform 280ms var(--ease-silk);
+}
+
+.ld-nav-link:hover,
+.ld-nav-link[aria-current="page"],
+.ld-nav-link.is-active {
+  color: var(--surface-heading);
+}
+
+.ld-nav-link:hover::after,
+.ld-nav-link:focus-visible::after,
+.ld-nav-link[aria-current="page"]::after,
+.ld-nav-link.is-active::after {
+  transform: scaleX(1) skewX(-18deg);
+}
+
+/* ── 3. Tactile Garment / Editorial Cards ─────────────────────────────────── */
+.ld-tactile-card {
+  position: relative;
+  background-color: var(--surface-elevated);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-fabric), var(--shadow-satin);
+  overflow: hidden;
+  transition:
+    transform var(--dur-base) var(--ease-silk),
+    box-shadow var(--dur-base) var(--ease-silk),
+    border-color var(--dur-fast) ease;
+}
+
+.ld-tactile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-fabric-hover), var(--shadow-satin);
+  border-color: var(--surface-border-strong);
+}
+
+@media (hover: none) {
+  .ld-tactile-card:active {
+    transform: scale(0.992);
+    border-color: var(--ld-copper);
+  }
+}
+
+/* ── 4. Recessed Ivory Inputs (Zero heavy textures behind typed text) ─────── */
+@layer components {
+  .ld-input,
+  .ld-select,
+  .ld-textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    background-color: var(--ld-soft-white);
+    border: 1px solid rgba(33, 27, 27, 0.22);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-recessed);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-sm);
+    color: var(--ld-ink);
+    transition:
+      border-color var(--dur-fast) ease,
+      box-shadow var(--dur-fast) ease,
+      background-color var(--dur-fast) ease;
+  }
+
+  .ld-textarea {
+    min-height: 104px;
+    resize: vertical;
+  }
+}
+
+.ld-input::placeholder,
+.ld-textarea::placeholder {
+  color: var(--ld-grey-ink);
+}
+
+.ld-input:hover:not(:disabled),
+.ld-select:hover:not(:disabled),
+.ld-textarea:hover:not(:disabled) {
+  border-color: rgba(104, 46, 59, 0.45);
+}
+
+.ld-input:focus,
+.ld-select:focus,
+.ld-textarea:focus {
+  outline: none;
+  border-color: var(--ld-mulberry);
+  box-shadow:
+    var(--shadow-recessed),
+    0 0 0 3px rgba(193, 107, 69, 0.24);
+  background-color: #FFFFFF;
+}
+
+.ld-input:disabled,
+.ld-select:disabled,
+.ld-textarea:disabled {
+  background-color: var(--ld-ivory-warm);
+  color: var(--ld-grey-ink);
+  cursor: not-allowed;
+}
+
+.ld-input[aria-invalid="true"],
+.ld-textarea[aria-invalid="true"] {
+  border-color: var(--ld-mulberry-deep);
+  box-shadow:
+    var(--shadow-recessed),
+    0 0 0 3px rgba(104, 46, 59, 0.16);
+}
+
+/* ── 5. Satin Dropdown Menu ───────────────────────────────────────────────── */
+.ld-dropdown-panel {
+  background-color: var(--ld-soft-white);
+  background-image: linear-gradient(180deg, rgba(255, 252, 246, 0.96) 0%, rgba(233, 220, 197, 0.45) 100%);
+  border: 1px solid rgba(104, 46, 59, 0.26);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-fabric-hover), var(--shadow-satin);
+  padding: var(--space-1);
+}
+
+.ld-dropdown-item {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  color: var(--ld-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.ld-dropdown-item:hover,
+.ld-dropdown-item:focus-visible,
+.ld-dropdown-item[aria-selected="true"] {
+  background-color: rgba(104, 46, 59, 0.1);
+  color: var(--ld-mulberry-deep);
+  outline: none;
+}
+
+/* ── 6. Distorted Glass & Restrained Grain Modal ──────────────────────────── */
+.ld-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgba(33, 27, 27, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@keyframes ldGlassReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ld-modal-panel {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  background-color: var(--ld-soft-white);
+  border: 1px solid rgba(104, 46, 59, 0.28);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-glass);
+  overflow: hidden;
+  color: var(--ld-ink);
+  animation: ldGlassReveal 260ms var(--ease-silk) 1;
+}
+
+.ld-modal-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/assets/svg/woven-grain.svg");
+  background-size: 48px 48px;
+  opacity: 0.45;
+  z-index: 0;
+}
+
+.ld-modal-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 7. Pleat Tabs ────────────────────────────────────────────────────────── */
+.ld-tablist {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background-color: var(--ld-ivory-warm);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.ld-tab {
+  position: relative;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  color: var(--ld-grey-ink);
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.ld-tab[aria-selected="true"] {
+  color: var(--ld-soft-white);
+  background-color: var(--ld-mulberry);
+  box-shadow: var(--shadow-satin);
+}
+
+.ld-tab:hover:not([aria-selected="true"]) {
+  color: var(--ld-mulberry);
+}
+
+/* ── 8. Woven Label Badges (Selvedge Tag Style — Avoid Pills) ─────────────── */
+.ld-woven-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: var(--ld-ivory-tint);
+  border: 1px solid rgba(104, 46, 59, 0.28);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ld-mulberry);
+  box-shadow: var(--shadow-satin);
+}
+
+.ld-woven-badge::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px dashed rgba(193, 107, 69, 0.32);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.ld-woven-badge--copper {
+  background-color: var(--ld-copper-deep);
+  border-color: #7D3B1E;
+  color: var(--ld-soft-white);
+}
+.ld-woven-badge--copper::before {
+  border-color: rgba(233, 220, 197, 0.35);
+}
+
+.ld-woven-badge--olive {
+  background-color: var(--ld-status-success-bg);
+  border-color: rgba(119, 123, 80, 0.42);
+  color: var(--ld-olive-ink);
+}
+
+/* ── 9. Animated Silk Ribbon Loader ───────────────────────────────────────── */
+@keyframes ldSilkWave {
+  0% {
+    stroke-dashoffset: 160;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ld-silk-loader-path {
+  stroke-dasharray: 80 80;
+  animation: ldSilkWave 1.4s var(--ease-silk) infinite;
+}
+
+@keyframes ldSilkShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.ld-silk-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--ld-ivory-warm) 0%,
+    var(--ld-soft-white) 48%,
+    var(--ld-ivory-warm) 100%
+  );
+  background-size: 200% 100%;
+  animation: ldSilkShimmer 1.75s ease-in-out infinite;
+}
+
+/* ── 10. Floating Mulberry Satin Panel (Cart / Draping Shortlist Drawer) ──── */
+.ld-cart-panel {
+  background-color: var(--ld-mulberry);
+  background-image: linear-gradient(155deg, rgba(126, 60, 75, 0.45) 0%, rgba(79, 33, 43, 0.92) 100%);
+  border: 1px solid rgba(233, 220, 197, 0.26);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 24px 56px -14px rgba(33, 27, 27, 0.48),
+    inset 0 1px 0 rgba(255, 252, 246, 0.24);
+  color: var(--ld-soft-white);
+}
+
+/* ── 11. Compact Translucent Textile Tooltip ──────────────────────────────── */
+.ld-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ld-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  min-width: 170px;
+  max-width: 260px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(33, 27, 27, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(233, 220, 197, 0.24);
+  box-shadow: var(--shadow-glass);
+  color: var(--ld-soft-white);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-silk-loader-path,
+  .ld-silk-skeleton,
+  .ld-modal-panel {
+    animation: none !important;
+  }
+  .ld-btn::after {
+    display: none;
+  }
+}
+

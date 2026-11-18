@@ -1,0 +1,405 @@
+/* ==========================================================================
+   LuxeDrape Analog Silk Effects Engine — CSS Layer (Part 3)
+   Families: CRT · Silk · Print (Risograph/Dither/Halftone) · Sculptural Glass
+   Rules:
+   - Prefer CSS transforms & gradients over continuous JS/Canvas processing
+   - Never apply distortion filters directly onto text, prices, or controls
+   - Auto-pause when [data-fx-offscreen="true"] or prefers-reduced-motion: reduce
+   ========================================================================== */
+
+/* ── Global Offscreen / Pause Switch ──────────────────────────────────────── */
+[data-fx-offscreen="true"],
+[data-fx-offscreen="true"] *,
+[data-fx-paused="true"],
+[data-fx-paused="true"] * {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================================================
+   1. CRT (Analogue Broadcast & Monitor Imagery)
+   ========================================================================== */
+
+/* Subtle horizontal scanlines (imagery overlays only) */
+.ld-crt-scanlines {
+  position: relative;
+}
+.ld-crt-scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(33, 27, 27, 0) 0px,
+    rgba(33, 27, 27, 0) 2px,
+    rgba(33, 27, 27, var(--crt-scanline-opacity, 0.035)) 2px,
+    rgba(33, 27, 27, var(--crt-scanline-opacity, 0.035)) 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+/* Subtle RGB channel separation on campaign image hover */
+.ld-crt-chromatic {
+  position: relative;
+  overflow: hidden;
+}
+.ld-crt-chromatic-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform var(--dur-base) var(--ease-silk),
+    opacity var(--dur-base) ease;
+  will-change: transform, opacity;
+}
+.ld-crt-chromatic-layer--r {
+  mix-blend-mode: screen;
+  filter: sepia(0.35) saturate(1.4) hue-rotate(-25deg);
+}
+.ld-crt-chromatic-layer--b {
+  mix-blend-mode: screen;
+  filter: sepia(0.25) saturate(1.2) hue-rotate(15deg);
+}
+.ld-crt-chromatic:hover .ld-crt-chromatic-layer--r,
+.ld-crt-chromatic:focus-within .ld-crt-chromatic-layer--r {
+  opacity: 0.24;
+  transform: translate3d(2px, -1px, 0) scale(1.006);
+}
+.ld-crt-chromatic:hover .ld-crt-chromatic-layer--b,
+.ld-crt-chromatic:focus-within .ld-crt-chromatic-layer--b {
+  opacity: 0.2;
+  transform: translate3d(-2px, 1px, 0) scale(1.006);
+}
+
+/* Subtle curved CRT display frame for special editorial campaign plates */
+.ld-crt-frame {
+  position: relative;
+  border-radius: 18px / 22px;
+  perspective: 1100px;
+  overflow: hidden;
+  border: 1px solid rgba(104, 46, 59, 0.28);
+  box-shadow:
+    inset 0 0 28px rgba(33, 27, 27, 0.16),
+    inset 0 1px 0 rgba(255, 252, 246, 0.35),
+    var(--shadow-fabric);
+}
+.ld-crt-frame__inner {
+  transform: translateZ(0) scale(1.008);
+  transition: transform var(--dur-slow) var(--ease-silk);
+}
+@supports (filter: url(#ld-crt-curvature)) {
+  .ld-crt-frame[data-fx-curvature="true"]:hover .ld-crt-frame__media {
+    filter: url(#ld-crt-curvature);
+  }
+}
+
+/* Soft phosphor glow for decorative campaign labels only */
+.ld-crt-phosphor {
+  text-shadow:
+    0 0 10px rgba(233, 220, 197, 0.55),
+    0 0 2px rgba(193, 107, 69, 0.35);
+}
+[data-surface="light"] .ld-crt-phosphor,
+.ld-crt-phosphor--ink {
+  text-shadow:
+    0.5px 0 0 rgba(193, 107, 69, 0.22),
+    -0.5px 0 0 rgba(104, 46, 59, 0.18),
+    0 0 12px rgba(193, 107, 69, 0.14);
+}
+
+/* Fine analog film / paper noise overlay */
+.ld-crt-noise,
+.ld-paper-grain {
+  position: relative;
+}
+.ld-crt-noise::before,
+.ld-paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("/assets/svg/paper-grain.svg");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: 0.72;
+}
+
+/* Occasional brief tracking interference transition */
+@keyframes ldTrackingBurst {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-4px, 0, 0) skewX(-0.8deg);
+  }
+  45% {
+    transform: translate3d(5px, 0, 0) skewX(0.6deg);
+  }
+  70% {
+    transform: translate3d(-2px, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ld-crt-tracking.is-tracking .ld-crt-tracking__media {
+  animation: ldTrackingBurst 380ms steps(4, end) 1;
+}
+@supports (filter: url(#ld-crt-tracking)) {
+  .ld-crt-tracking.is-tracking .ld-crt-tracking__media {
+    filter: url(#ld-crt-tracking);
+  }
+}
+
+/* ==========================================================================
+   2. SILK (Satin Reflections, Weave, Pleats, Motion & Masks)
+   ========================================================================== */
+
+@keyframes ldSatinSheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Animated directional silk sheen overlay */
+.ld-silk-satin {
+  position: relative;
+  overflow: hidden;
+}
+.ld-silk-satin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 252, 246, 0) 20%,
+    rgba(255, 252, 246, 0.22) 45%,
+    rgba(193, 107, 69, 0.06) 52%,
+    rgba(255, 252, 246, 0) 78%
+  );
+  background-size: 220% 220%;
+  animation: ldSatinSheen 11s var(--ease-silk) infinite;
+}
+
+/* Repeatable warp/weft silk grain */
+.ld-silk-weave {
+  background-image: url("/assets/svg/woven-grain.svg");
+  background-repeat: repeat;
+  background-size: 48px 48px;
+}
+
+/* Pleat geometry band background */
+.ld-silk-pleats {
+  background-image: url("/assets/svg/pleat-geometry.svg");
+  background-repeat: repeat;
+  background-size: 160px 120px;
+}
+
+/* Subtle transform-only silk breath motion */
+@keyframes ldFabricFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+.ld-silk-float {
+  animation: ldFabricFloat 7.5s var(--ease-silk) infinite;
+  will-change: transform;
+}
+
+/* Fabric displacement (applied only to imagery media, never typography/UI) */
+.ld-silk-displace:hover .ld-silk-displace__media {
+  filter: url(#ld-silk-ripple);
+}
+
+/* Silk curtain clip reveal with smooth CSS inset fallback & IntersectionObserver support */
+.ld-silk-mask {
+  clip-path: inset(0 0 0 0 round var(--radius-md));
+  transition: clip-path 560ms var(--ease-silk), opacity 420ms ease;
+}
+.ld-silk-mask[data-fx-revealed="false"],
+[data-silk-reveal="true"]:not([data-fx-revealed="true"]) {
+  clip-path: inset(6% 0 10% 0 round var(--radius-editorial));
+  opacity: 0.92;
+}
+[data-silk-reveal="true"][data-fx-revealed="true"] {
+  clip-path: inset(0 0 0 0 round var(--radius-md));
+  opacity: 1;
+}
+
+/* Fabric Gallery: subtle hover glint + motion highlight */
+.ld-fabric-gallery {
+  position: relative;
+}
+.ld-fabric-gallery::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 252, 246, 0) 25%,
+    rgba(255, 252, 246, 0.22) 48%,
+    rgba(193, 107, 69, 0.08) 56%,
+    rgba(255, 252, 246, 0) 80%
+  );
+  transition: opacity var(--dur-base) var(--ease-silk);
+}
+.ld-tactile-card:hover .ld-fabric-gallery::after,
+.ld-tactile-card:focus-within .ld-fabric-gallery::after {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   3. PRINT (Risograph Registration, Halftone & Ordered Bayer Dither)
+   ========================================================================== */
+
+/* Risograph imperfect ink channel offset */
+.ld-riso-plate {
+  position: relative;
+  background-color: var(--surface-elevated);
+  border: var(--border-hairline);
+}
+.ld-riso-plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(193, 107, 69, 0.36);
+  border-radius: inherit;
+  transform: translate3d(3px, 3px, 0);
+  pointer-events: none;
+  z-index: -1;
+}
+.ld-riso-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(104, 46, 59, 0.28);
+  border-radius: inherit;
+  transform: translate3d(-2px, -2px, 0);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Pattern-based halftone treatment */
+.ld-print-halftone {
+  position: relative;
+}
+.ld-print-halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/assets/svg/halftone-tile.svg");
+  background-repeat: repeat;
+  background-size: 16px 16px;
+  opacity: 0.45;
+}
+
+/* Subtle ordered Bayer pattern screen overlay */
+.ld-print-dither {
+  position: relative;
+}
+.ld-print-dither::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/assets/svg/bayer-dither.svg");
+  background-repeat: repeat;
+  background-size: 8px 8px;
+  opacity: 0.48;
+}
+
+/* ==========================================================================
+   4. GLASS (Sculptural Translucent Surfaces & Optical Refraction Edge)
+   ========================================================================== */
+
+.ld-glass-optical {
+  position: relative;
+  background: var(--glass-light-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--border-hairline);
+  box-shadow: var(--shadow-glass);
+}
+
+[data-surface="dark"] .ld-glass-optical,
+.ld-surface-dark .ld-glass-optical {
+  background: var(--glass-dark-bg);
+  border-color: rgba(233, 220, 197, 0.18);
+}
+
+.ld-glass-optical::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 246, 0.36) 0%,
+    rgba(255, 252, 246, 0) 42%,
+    rgba(104, 46, 59, 0.04) 100%
+  );
+}
+
+/* Optional fluted edge warp ribbon kept outside interactive text nodes */
+.ld-glass-refract-edge {
+  position: relative;
+  overflow: hidden;
+}
+@supports (filter: url(#ld-glass-refract)) {
+  .ld-glass-refract-edge__rim {
+    filter: url(#ld-glass-refract);
+  }
+}
+
+/* Fallback for browsers without backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ld-glass-optical,
+  .ld-glass-light {
+    background: rgba(255, 252, 246, 0.95);
+  }
+  .ld-glass-dark,
+  [data-surface="dark"] .ld-glass-optical {
+    background: rgba(33, 27, 27, 0.95);
+  }
+}
+
+/* ==========================================================================
+   5. REDUCED MOTION SAFEGUARDS
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .ld-silk-satin::after,
+  .ld-silk-float,
+  .ld-crt-tracking.is-tracking .ld-crt-tracking__media {
+    animation: none !important;
+  }
+  .ld-crt-chromatic-layer {
+    display: none !important;
+  }
+  .ld-crt-frame[data-fx-curvature="true"]:hover .ld-crt-frame__media,
+  .ld-silk-displace:hover .ld-silk-displace__media {
+    filter: none !important;
+  }
+}
+

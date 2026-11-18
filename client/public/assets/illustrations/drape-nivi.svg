@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320" fill="none">
+  <!-- Classic Nivi Drape Architectural Line & Fold Study -->
+  <rect x="12" y="12" width="216" height="296" rx="10" stroke="#682E3B" stroke-opacity="0.22" stroke-width="1"/>
+  <!-- Waist & Tuck Datum Line -->
+  <path d="M58 92C96 86 144 86 182 92" stroke="#C16B45" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <!-- Sweeping Shoulder Pallu -->
+  <path d="M74 44C98 54 134 78 164 114C138 148 106 168 62 174C68 126 70 84 74 44Z" fill="#682E3B" fill-opacity="0.14" stroke="#682E3B" stroke-width="1.4"/>
+  <!-- Diagonal Pallu Zari Edge -->
+  <path d="M76 46C106 76 132 100 162 114" stroke="#C16B45" stroke-width="1.8"/>
+  <!-- Fanning Knife Pleats (Patli) -->
+  <path d="M96 92L78 272" stroke="#682E3B" stroke-width="1.35"/>
+  <path d="M108 91L100 272" stroke="#682E3B" stroke-width="1.35"/>
+  <path d="M120 91L120 272" stroke="#682E3B" stroke-width="1.35"/>
+  <path d="M132 91L140 272" stroke="#682E3B" stroke-width="1.35"/>
+  <path d="M144 92L162 272" stroke="#682E3B" stroke-width="1.35"/>
+  <!-- Hemline Selvedge -->
+  <path d="M68 272C104 280 136 280 172 272" stroke="#211B1B" stroke-opacity="0.65" stroke-width="1.8"/>
+  <!-- Architectural Measurement Callouts -->
+  <circle cx="74" cy="44" r="3" fill="#C16B45"/>
+  <circle cx="120" cy="91" r="2.5" fill="#682E3B"/>
+</svg>
+

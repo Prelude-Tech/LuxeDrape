@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Allow: /women
+Allow: /men
+Allow: /kids
+Allow: /unisex
+Allow: /draping
+Allow: /journal
+Allow: /about
+Disallow: /admin/
+Disallow: /account
+Disallow: /checkout
+Disallow: /orders/
+Disallow: /api/
+
+Sitemap: https://luxedrape.vercel.app/sitemap.xml
+

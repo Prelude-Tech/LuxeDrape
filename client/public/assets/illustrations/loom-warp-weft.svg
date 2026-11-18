@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none">
+  <!-- Loom Warp (Taana) & Weft (Baana) Interlacing Textile Monograph -->
+  <rect x="16" y="16" width="288" height="208" rx="8" stroke="#682E3B" stroke-opacity="0.24" stroke-width="1"/>
+  <!-- Warp vertical silk threads -->
+  <g stroke="#682E3B" stroke-width="3">
+    <line x1="76" y1="36" x2="76" y2="204" stroke-opacity="0.82"/>
+    <line x1="118" y1="36" x2="118" y2="204" stroke-opacity="0.55"/>
+    <line x1="160" y1="36" x2="160" y2="204" stroke-opacity="0.82"/>
+    <line x1="202" y1="36" x2="202" y2="204" stroke-opacity="0.55"/>
+    <line x1="244" y1="36" x2="244" y2="204" stroke-opacity="0.82"/>
+  </g>
+  <!-- Weft horizontal threads (Antique Ivory + Burnt Copper zari highlight) -->
+  <g stroke-width="4" stroke-linecap="round">
+    <line x1="42" y1="72" x2="278" y2="72" stroke="#211B1B" stroke-opacity="0.72"/>
+    <line x1="42" y1="120" x2="278" y2="120" stroke="#C16B45"/>
+    <line x1="42" y1="168" x2="278" y2="168" stroke="#211B1B" stroke-opacity="0.72"/>
+  </g>
+  <!-- Interlace shadow nodes (Over / Under alternation) -->
+  <rect x="70" y="66" width="12" height="12" fill="#E9DCC5"/>
+  <rect x="74.5" y="66" width="3" height="12" fill="#682E3B"/>
+  <rect x="154" y="66" width="12" height="12" fill="#E9DCC5"/>
+  <rect x="158.5" y="66" width="3" height="12" fill="#682E3B"/>
+  <rect x="238" y="66" width="12" height="12" fill="#E9DCC5"/>
+  <rect x="242.5" y="66" width="3" height="12" fill="#682E3B"/>
+  <rect x="112" y="114" width="12" height="12" fill="#E9DCC5"/>
+  <rect x="116.5" y="114" width="3" height="12" fill="#682E3B" fill-opacity="0.65"/>
+  <rect x="196" y="114" width="12" height="12" fill="#E9DCC5"/>
+  <rect x="200.5" y="114" width="3" height="12" fill="#682E3B" fill-opacity="0.65"/>
+  <rect x="70" y="162" width="12" height="12" fill="#E9DCC5"/>
+  <rect x="74.5" y="162" width="3" height="12" fill="#682E3B"/>
+  <rect x="238" y="162" width="12" height="12" fill="#E9DCC5"/>
+  <rect x="242.5" y="162" width="3" height="12" fill="#682E3B"/>
+</svg>
+

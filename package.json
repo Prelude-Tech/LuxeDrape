@@ -3,12 +3,26 @@
   "version": "1.0.0",
   "description": "Full-stack Dress Catalog Web Application",
   "scripts": {
+    "start": "node server/src/index.js",
     "dev:server": "cd server && npm run dev",
     "dev:client": "cd client && npm run dev",
     "install:all": "cd server && npm install && cd ../client && npm install",
-    "build": "cd client && npm run build",
+    "build": "npm install --include=dev --prefix client && npm run build --prefix client",
     "build:client": "cd client && npm run build",
     "seed": "cd server && node src/utils/seedAdmin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "express-rate-limit": "^7.5.1",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.8",
+    "multer": "^2.5.0"
   },
   "keywords": ["dress", "catalog", "ecommerce"],
   "license": "MIT"

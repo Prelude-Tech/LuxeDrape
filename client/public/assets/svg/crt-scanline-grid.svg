@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <pattern id="crtLines" width="64" height="8" patternUnits="userSpaceOnUse">
+      <rect y="0" width="64" height="1" fill="#211B1B" fill-opacity="0.09"/>
+      <rect y="4" width="64" height="1" fill="#682E3B" fill-opacity="0.06"/>
+      <line x1="0" y1="2.5" x2="64" y2="2.5" stroke="#FFFCF6" stroke-opacity="0.08" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="64" height="64" fill="url(#crtLines)"/>
+</svg>
+

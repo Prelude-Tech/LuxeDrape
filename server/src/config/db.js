@@ -33,12 +33,16 @@ const connectDB = async () => {
     return global._luxeDrapeMongoosePromise;
   }
 
+  const isManagedProd =
+    process.env.VERCEL === '1' || process.env.NODE_ENV === 'production';
+
   const mongoUri = process.env.MONGO_URI;
 
   if (!mongoUri) {
     const err = new Error('MONGO_URI is not defined in environment variables.');
     console.error(`[DB] ${err.message}`);
-    if (process.env.VERCEL === '1') {
+    if (isManagedProd) {
+      err.statusCode = 503;
       throw err;
     }
     process.exit(1);
@@ -49,7 +53,7 @@ const connectDB = async () => {
     socketTimeoutMS: 45000,
   };
 
-  if (process.env.VERCEL === '1') {
+  if (isManagedProd) {
     global._luxeDrapeMongoosePromise = mongoose
       .connect(mongoUri, options)
       .then((conn) => {
@@ -58,6 +62,7 @@ const connectDB = async () => {
       })
       .catch((err) => {
         global._luxeDrapeMongoosePromise = null;
+        err.statusCode = 503;
         throw err;
       });
 

@@ -1,0 +1,214 @@
+/* ==========================================================================
+   LuxeDrape Global Design System — Core Tokens
+   Creative Direction: Analog Silk (Part 2)
+   Palette Balance: ~50% Antique Ivory · ~30% Mulberry Wine · ~15% Neutrals · ~5% Burnt Copper
+   ========================================================================== */
+
+:root {
+  /* ── 1. Brand Color Tokens ──────────────────────────────────────────────── */
+  --ld-mulberry: #682E3B;       /* Primary: brand backgrounds, headings, primary CTAs, nav */
+  --ld-ivory: #E9DCC5;          /* Secondary: main grounds, cards, editorial surfaces */
+  --ld-copper: #C16B45;         /* Accent (<=5%): interactive highlights, labels, annotations */
+
+  /* Supporting Palette */
+  --ld-ink: #211B1B;            /* Deep charcoal-plum ink */
+  --ld-dusty-rose: #B98283;     /* Soft textile rose */
+  --ld-olive: #777B50;          /* Botanical sage/olive */
+  --ld-soft-white: #FFFCF6;     /* Warm cream archival white */
+  --ld-warm-grey: #A69D90;      /* Subtle neutral warm grey */
+
+  /* Contrast-Verified Shade/Tint Derivations (No 4th dominant hue) */
+  --ld-mulberry-deep: #4F212B;  /* Hover/pressed state, high-contrast dark mulberry */
+  --ld-mulberry-soft: #7E3C4B;  /* Elevated mulberry highlight */
+  --ld-ivory-warm: #DECDB0;     /* Recessed paper well */
+  --ld-ivory-tint: #F4EDE0;     /* Subtle lifted card surface */
+  --ld-copper-deep: #964827;    /* Accessible Burnt Copper CTA bg for #FFFCF6 text (>= 6.2:1) */
+  --ld-copper-ink: #8E4322;     /* Accessible Burnt Copper text on Ivory/White (>= 5.4:1) */
+  --ld-copper-light: #E2A284;   /* Accessible copper annotation text on dark Ink/Mulberry */
+  --ld-copper-wash: rgba(193, 107, 69, 0.14);
+  --ld-grey-ink: #645B51;       /* Accessible muted text on Ivory/White (>= 4.9:1) */
+  --ld-grey-dark: #CFC5B7;      /* Accessible muted text on Dark Ink/Mulberry (>= 4.6:1) */
+  --ld-rose-ink: #7A4648;       /* Accessible dusty-rose ink on Ivory/White */
+  --ld-olive-ink: #4E5132;      /* Accessible olive status text on Ivory/White (>= 5.4:1) */
+
+  /* Semantic Status Mappings (Strictly inside house palette) */
+  --ld-status-success-bg: rgba(119, 123, 80, 0.14);
+  --ld-status-success-ink: var(--ld-olive-ink);
+  --ld-status-warn-bg: rgba(193, 107, 69, 0.15);
+  --ld-status-warn-ink: var(--ld-copper-ink);
+  --ld-status-danger-bg: rgba(104, 46, 59, 0.12);
+  --ld-status-danger-ink: var(--ld-mulberry-deep);
+
+  /* ── 2. Typography Tokens ───────────────────────────────────────────────── */
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Responsive Type Scale */
+  --text-display-xl: clamp(2.75rem, 5.2vw + 1rem, 5.25rem);
+  --text-display-lg: clamp(2.125rem, 3.6vw + 0.75rem, 3.75rem);
+  --text-display-md: clamp(1.625rem, 2.2vw + 0.65rem, 2.5rem);
+  --text-display-sm: clamp(1.25rem, 1.2vw + 0.6rem, 1.75rem);
+  --text-body-lg: clamp(1.0625rem, 0.35vw + 0.95rem, 1.25rem);
+  --text-body: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-meta: clamp(0.75rem, 0.12vw + 0.7rem, 0.8125rem);
+  --text-micro: 0.6875rem;
+
+  --leading-display: 0.98;
+  --leading-tight: 1.15;
+  --leading-body: 1.6;
+  --tracking-display: -0.025em;
+  --tracking-ui: -0.01em;
+  --tracking-meta: 0.08em;
+
+  /* ── 3. Spacing Scale (4px Base Grid) ───────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ── 4. Radius Scale ────────────────────────────────────────────────────── */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-editorial: 28px;
+  --radius-pleat: 28px 6px 28px 6px; /* Occasional irregular woven-pleat silhouette */
+  --radius-pill: 9999px;
+
+  /* ── 5. Shadows (Silk, Satin, Recessed, Glass) ──────────────────────────── */
+  --shadow-fabric:
+    0 12px 34px -10px rgba(33, 27, 27, 0.12),
+    0 3px 10px -2px rgba(104, 46, 59, 0.06);
+  --shadow-fabric-hover:
+    0 22px 46px -12px rgba(33, 27, 27, 0.18),
+    0 6px 16px -4px rgba(104, 46, 59, 0.1);
+  --shadow-satin:
+    inset 0 1px 0 rgba(255, 252, 246, 0.72),
+    inset 0 -1px 0 rgba(104, 46, 59, 0.08);
+  --shadow-recessed:
+    inset 0 2px 5px rgba(33, 27, 27, 0.08),
+    inset 0 1px 2px rgba(104, 46, 59, 0.06);
+  --shadow-glass:
+    0 18px 42px -14px rgba(33, 27, 27, 0.18),
+    inset 0 1px 0 rgba(255, 252, 246, 0.56);
+
+  /* ── 6. Borders & Hairlines ─────────────────────────────────────────────── */
+  --border-hairline: 1px solid var(--surface-border);
+  --border-editorial: 1px solid var(--surface-border-strong);
+  --border-irregular: 1px dashed rgba(104, 46, 59, 0.34);
+
+  /* ── 7. Glass & Analog Texture Tokens ───────────────────────────────────── */
+  --glass-light-bg: rgba(255, 252, 246, 0.76);
+  --glass-ivory-bg: rgba(233, 220, 197, 0.78);
+  --glass-dark-bg: rgba(33, 27, 27, 0.84);
+  --glass-mulberry-bg: rgba(104, 46, 59, 0.86);
+  --glass-blur: blur(14px);
+  --crt-scanline-opacity: 0.035;
+  --ld-watermark-ink: rgba(104, 46, 59, 0.055);
+  --ld-watermark-light: rgba(233, 220, 197, 0.06);
+
+  /* ── 8. Motion & Z-Layers ───────────────────────────────────────────────── */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 460ms;
+
+  --z-base: 1;
+  --z-sticky: 30;
+  --z-header: 40;
+  --z-drawer: 80;
+  --z-modal: 120;
+  --z-toast: 160;
+
+  /* ── 9. Default Surface Semantic Mapping (Light Editorial) ──────────────── */
+  --surface-bg: var(--ld-ivory);
+  --surface-elevated: var(--ld-soft-white);
+  --surface-recessed: var(--ld-ivory-warm);
+  --surface-card: var(--ld-ivory-tint);
+  --surface-ink: var(--ld-ink);
+  --surface-heading: var(--ld-mulberry);
+  --surface-muted: var(--ld-grey-ink);
+  --surface-accent: var(--ld-copper);
+  --surface-accent-cta: var(--ld-copper-deep);
+  --surface-accent-ink: var(--ld-copper-ink);
+  --surface-border: rgba(33, 27, 27, 0.16);
+  --surface-border-strong: rgba(104, 46, 59, 0.36);
+
+  /* Legacy aliases mapped smoothly to Part 2 system */
+  --canvas: var(--surface-bg);
+  --canvas-warm: var(--surface-recessed);
+  --surface: var(--surface-elevated);
+  --surface-soft: var(--surface-card);
+  --border: var(--surface-border);
+  --border-strong: var(--surface-border-strong);
+  --ink: var(--surface-ink);
+  --ink-secondary: var(--surface-muted);
+  --ink-muted: var(--surface-muted);
+}
+
+/* ── Light Surface Explicit Scope ─────────────────────────────────────────── */
+[data-surface="light"],
+.ld-surface-light {
+  --surface-bg: var(--ld-ivory);
+  --surface-elevated: var(--ld-soft-white);
+  --surface-recessed: var(--ld-ivory-warm);
+  --surface-card: var(--ld-ivory-tint);
+  --surface-ink: var(--ld-ink);
+  --surface-heading: var(--ld-mulberry);
+  --surface-muted: var(--ld-grey-ink);
+  --surface-accent: var(--ld-copper);
+  --surface-accent-cta: var(--ld-copper-deep);
+  --surface-accent-ink: var(--ld-copper-ink);
+  --surface-border: rgba(33, 27, 27, 0.16);
+  --surface-border-strong: rgba(104, 46, 59, 0.36);
+  background-color: var(--surface-bg);
+  color: var(--surface-ink);
+}
+
+/* ── Dark Surface Variation (Deep Ink #211B1B) ────────────────────────────── */
+[data-surface="dark"],
+.ld-surface-dark {
+  --surface-bg: var(--ld-ink);
+  --surface-elevated: #2C2424;
+  --surface-recessed: #171212;
+  --surface-card: #271F1F;
+  --surface-ink: var(--ld-soft-white);
+  --surface-heading: var(--ld-ivory);
+  --surface-muted: var(--ld-grey-dark);
+  --surface-accent: var(--ld-copper);
+  --surface-accent-cta: var(--ld-copper-deep);
+  --surface-accent-ink: var(--ld-copper-light);
+  --surface-border: rgba(233, 220, 197, 0.16);
+  --surface-border-strong: rgba(233, 220, 197, 0.34);
+  background-color: var(--surface-bg);
+  color: var(--surface-ink);
+}
+
+/* ── Brand Dark Surface Variation (Mulberry Wine #682E3B) ─────────────────── */
+[data-surface="mulberry"],
+.ld-surface-mulberry {
+  --surface-bg: var(--ld-mulberry);
+  --surface-elevated: var(--ld-mulberry-soft);
+  --surface-recessed: var(--ld-mulberry-deep);
+  --surface-card: #5C2733;
+  --surface-ink: var(--ld-soft-white);
+  --surface-heading: var(--ld-ivory);
+  --surface-muted: #E3D6C3;
+  --surface-accent: var(--ld-copper);
+  --surface-accent-cta: var(--ld-copper-deep);
+  --surface-accent-ink: var(--ld-copper-light);
+  --surface-border: rgba(233, 220, 197, 0.22);
+  --surface-border-strong: rgba(233, 220, 197, 0.45);
+  background-color: var(--surface-bg);
+  color: var(--surface-ink);
+}

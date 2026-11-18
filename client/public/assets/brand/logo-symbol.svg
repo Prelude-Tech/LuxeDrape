@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <!-- Abstract flowing silk fold symbol — zero generic hangers/mannequins -->
+  <path d="M24 94C24 62 42 32 62 20C50 42 52 72 34 94H24Z" fill="#682E3B"/>
+  <path d="M44 96C50 64 66 36 94 22C80 48 80 76 60 96H44Z" fill="#682E3B" fill-opacity="0.72"/>
+  <path d="M68 96C74 72 86 52 98 42C94 64 88 82 78 96H68Z" fill="#C16B45"/>
+  <!-- Crisp selvedge arc -->
+  <path d="M20 96C46 92 74 92 100 96" stroke="#211B1B" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+

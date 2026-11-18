@@ -1,176 +1,274 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, LogOut, Shield, ArrowUpRight } from 'lucide-react'
-import { useAuth } from '../../hooks/useAuth'
+import { useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Search, Heart, ShoppingBag, User, LogOut } from 'lucide-react';
+import { useAuth } from '../../hooks/useAuth';
+import { useAtelier } from '../../store/atelierStore';
+import { useCustomer } from '../../store/customerStore';
+import AtelierDrawers from './AtelierDrawers';
 
 const NAV_LINKS = [
-  { label: 'All Collections', to: '/' },
-  { label: 'Men', to: '/men' },
-  { label: 'Women', to: '/women' },
-  { label: 'Kids', to: '/kids' },
-  { label: 'Unisex', to: '/unisex' },
-]
+  { label: 'Home', to: '/' },
+  { label: 'Shop', to: '/women' },
+  { label: 'Draping', to: '/draping' },
+  { label: 'Journal', to: '/journal' },
+  { label: 'Our Story', to: '/about' },
+];
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const { isAuthenticated, user, logout } = useAuth()
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [bannerVisible, setBannerVisible] = useState(true);
+  const { isAuthenticated, user, logout } = useAuth();
+  const { customer } = useCustomer();
+  const {
+    bagCount,
+    wishlistCount,
+    setSearchOpen,
+    setWishlistOpen,
+    setBagOpen,
+  } = useAtelier();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleNavClick = (event, item) => {
+    if (!item.hash) return;
+    event.preventDefault();
+    setMenuOpen(false);
+    const scrollTarget = () => {
+      const el = document.getElementById(item.hash);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    if (location.pathname !== '/') {
+      navigate('/');
+      window.setTimeout(scrollTarget, 180);
+    } else {
+      scrollTarget();
+    }
+  };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E8E2D8] transition-all">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-lg bg-[#1C1917] border border-[#3E3831] flex items-center justify-center font-serif font-bold text-sm text-[#DFBE76] shadow-xs">
-            LD
-          </div>
-          <div>
-            <span className="text-lg font-serif font-semibold tracking-wide text-[#1C1917] block leading-tight">
-              LUXE <span className="italic font-normal text-[#C5A059]">DRAPE</span>
-            </span>
-            <span className="text-[10px] text-[#8E867B] block font-medium">
-              Haute Atelier
-            </span>
-          </div>
-        </Link>
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-[6px] focus:bg-[#682E3B] focus:text-[#FFFCF6] focus:text-xs focus:font-semibold"
+      >
+        Skip to main content
+      </a>
 
-        {/* Desktop Nav Links */}
-        <ul className="hidden md:flex items-center gap-1 bg-[#F4EFEA] p-1 rounded-full border border-[#E5DFD4]">
-          {NAV_LINKS.map((link) => (
-            <li key={link.to}>
-              <NavLink
-                to={link.to}
-                end={link.to === '/'}
-                className="relative px-4 py-1.5 text-xs font-medium text-[#57524A] hover:text-[#1C1917] transition-colors rounded-full block"
-              >
-                {({ isActive }) => (
-                  <>
-                    <span className={isActive ? 'text-[#1C1917] font-semibold relative z-10' : 'relative z-10'}>
-                      {link.label}
-                    </span>
-                    {isActive && (
-                      <motion.div
-                        layoutId="nav-pill"
-                        className="absolute inset-0 bg-white rounded-full shadow-[0_1px_4px_rgba(28,25,23,0.06)] border border-[#E0D7C9]"
-                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      />
-                    )}
-                  </>
-                )}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-
-        {/* Auth / Admin CTA */}
-        <div className="hidden md:flex items-center gap-3">
-          {isAuthenticated && user ? (
-            <div className="flex items-center gap-2 bg-[#F4EFEA] border border-[#E2DBD0] rounded-full pl-3 pr-1.5 py-1.5 shadow-sm">
-              <div className="flex items-center gap-2">
-                <Shield className="w-4 h-4 text-[#C5A059]" />
-                <span className="text-xs font-semibold text-[#1C1917]">{user.username}</span>
-                <span className="text-[10px] uppercase font-bold tracking-wider bg-[#1C1917] text-[#DFBE76] px-2 py-0.5 rounded-full">
-                  {user.role === 'master_admin' ? 'Master' : 'Secondary'}
-                </span>
-              </div>
-              <Link
-                to={user.role === 'master_admin' ? '/admin/dashboard' : '/admin/secondary'}
-                className="text-xs font-medium bg-[#FFFFFF] hover:bg-[#FAF8F5] text-[#1C1917] border border-[#DDD5C7] px-3 py-1 rounded-full transition-all flex items-center gap-1 shadow-2xs"
-              >
-                Dashboard
-                <ArrowUpRight className="w-3 h-3 text-[#8E867B]" />
-              </Link>
-              <button
-                onClick={logout}
-                title="Log out"
-                className="p-1.5 text-[#8E867B] hover:text-[#DC2626] hover:bg-white rounded-full transition-colors cursor-pointer"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
-            </div>
-          ) : (
-            <Link
-              to="/admin/login"
-              className="text-xs uppercase tracking-wider font-semibold text-[#1C1917] hover:text-[#9E7B36] bg-[#FFFFFF] border border-[#DDD5C7] px-4 py-2.5 rounded-full shadow-2xs hover:shadow-xs transition-all flex items-center gap-1.5"
-            >
-              <span>Atelier Portal</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#C5A059]" />
-            </Link>
-          )}
-        </div>
-
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden p-2 rounded-xl text-[#1C1917] hover:bg-[#F4EFEA] transition-colors"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle Navigation Menu"
-        >
-          {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </nav>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="md:hidden overflow-hidden border-t border-[#E8E2D8] bg-[#FAF8F5]"
+      {/* Editorial Mulberry Atelier Ribbon (aligned to reference composition) */}
+      {bannerVisible ? (
+        <div className="bg-[#682E3B] text-[#FFFCF6] text-[11px] tracking-[0.14em] uppercase ld-mono px-4 py-2 flex items-center justify-center relative">
+          <span className="text-center">
+            Private Saree Draping Appointments &middot; Handloom Editions in Antique Ivory &amp; Mulberry Silk
+          </span>
+          <button
+            type="button"
+            onClick={() => setBannerVisible(false)}
+            aria-label="Dismiss announcement"
+            className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-[#E9DCC5] hover:text-[#FFFCF6] cursor-pointer"
           >
-            <ul className="flex flex-col px-4 py-4 gap-1.5">
-              {NAV_LINKS.map((link) => (
-                <li key={link.to}>
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      ) : null}
+
+      <header className="sticky top-0 z-40 ld-glass-light ld-silk-weave border-b border-[#211B1B]/12">
+        <nav
+          aria-label="Primary Navigation"
+          className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 flex items-center justify-between h-20 gap-2 sm:gap-4"
+        >
+          {/* Brand Wordmark */}
+          <Link to="/" className="inline-flex items-center shrink-0 min-h-[44px]" aria-label="LuxeDrape Home">
+            <img
+              src="/assets/brand/logo-wordmark.svg"
+              alt="LuxeDrape"
+              className="h-7 sm:h-9 w-auto"
+            />
+          </Link>
+
+          {/* Desktop Navigation Links */}
+          <ul className="hidden lg:flex items-center gap-5">
+            {NAV_LINKS.map((link) => (
+              <li key={link.label}>
+                {link.hash ? (
+                  <a
+                    href={link.to}
+                    onClick={(e) => handleNavClick(e, link)}
+                    className="ld-nav-link"
+                  >
+                    {link.label}
+                  </a>
+                ) : (
                   <NavLink
                     to={link.to}
                     end={link.to === '/'}
-                    onClick={() => setMenuOpen(false)}
                     className={({ isActive }) =>
-                      `block px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all ${
-                        isActive
-                          ? 'bg-[#1C1917] text-[#DFBE76]'
-                          : 'text-[#57524A] hover:bg-[#F4EFEA]'
-                      }`
+                      `ld-nav-link ${isActive ? 'is-active' : ''}`
                     }
                   >
                     {link.label}
                   </NavLink>
-                </li>
-              ))}
-              {isAuthenticated && user ? (
-                <li className="mt-3 pt-3 border-t border-[#E8E2D8]">
-                  <div className="flex items-center justify-between px-3 py-2 bg-[#F4EFEA] rounded-xl">
-                    <div className="flex items-center gap-2">
-                      <Shield className="w-4 h-4 text-[#C5A059]" />
-                      <span className="text-xs font-semibold text-[#1C1917]">{user.username}</span>
-                      <span className="text-[10px] bg-[#1C1917] text-[#DFBE76] px-2 py-0.5 rounded-full font-bold uppercase">
-                        {user.role === 'master_admin' ? 'Master' : 'Secondary'}
-                      </span>
-                    </div>
-                    <button
-                      onClick={() => { logout(); setMenuOpen(false) }}
-                      className="p-1.5 text-[#DC2626] hover:bg-white rounded-lg cursor-pointer"
+                )}
+              </li>
+            ))}
+          </ul>
+
+          {/* Action Controls: Search, Wishlist, Bag, Account */}
+          <div className="flex items-center gap-1 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search collections"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-[6px] text-[#211B1B] hover:text-[#682E3B] hover:bg-[#E9DCC5]/65 transition-colors cursor-pointer"
+            >
+              <Search className="w-[18px] h-[18px]" strokeWidth={1.7} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setWishlistOpen(true)}
+              aria-label={`Saved wishlist (${wishlistCount})`}
+              className="relative min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-[6px] text-[#211B1B] hover:text-[#682E3B] hover:bg-[#E9DCC5]/65 transition-colors cursor-pointer"
+            >
+              <Heart className="w-[18px] h-[18px]" strokeWidth={1.7} />
+              {wishlistCount > 0 ? (
+                <span className="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-[4px] bg-[#682E3B] text-[#FFFCF6] ld-mono text-[10px] flex items-center justify-center">
+                  {wishlistCount}
+                </span>
+              ) : null}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setBagOpen(true)}
+              aria-label={`Shopping bag (${bagCount})`}
+              className="relative min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-[6px] text-[#211B1B] hover:text-[#682E3B] hover:bg-[#E9DCC5]/65 transition-colors cursor-pointer"
+            >
+              <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.7} />
+              {bagCount > 0 ? (
+                <span className="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-[4px] bg-[#964827] text-[#FFFCF6] ld-mono text-[10px] flex items-center justify-center">
+                  {bagCount}
+                </span>
+              ) : null}
+            </button>
+
+            {isAuthenticated && user ? (
+              <div className="hidden md:flex items-center gap-1 pl-2 ml-1 border-l border-[#211B1B]/15">
+                <Link
+                  to={user.role === 'master_admin' ? '/admin/dashboard' : '/admin/secondary'}
+                  className="min-h-[44px] px-3 inline-flex items-center gap-1.5 rounded-[6px] bg-[#682E3B] text-[#FFFCF6] text-xs font-semibold hover:bg-[#4F212B] transition-colors"
+                >
+                  <User className="w-3.5 h-3.5" />
+                  <span>{user.username}</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={logout}
+                  aria-label="Sign out"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-[6px] text-[#645B51] hover:text-[#682E3B] hover:bg-[#E9DCC5]/65 transition-colors cursor-pointer"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </div>
+            ) : customer ? (
+              <Link
+                to="/account"
+                aria-label="Customer Account"
+                className="hidden sm:inline-flex min-h-[44px] px-3 items-center gap-1.5 rounded-[6px] bg-[#E9DCC5] border border-[#682E3B]/35 text-[#682E3B] text-xs font-semibold hover:bg-[#682E3B] hover:text-[#FFFCF6] transition-colors"
+              >
+                <User className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">
+                  {customer.fullName?.split(' ')[0] || 'Account'}
+                </span>
+              </Link>
+            ) : (
+              <Link
+                to="/account"
+                aria-label="Customer Account"
+                className="hidden sm:inline-flex min-w-[44px] min-h-[44px] items-center justify-center gap-1.5 sm:px-2.5 rounded-[6px] text-[#211B1B] hover:text-[#682E3B] hover:bg-[#E9DCC5]/65 transition-colors"
+              >
+                <User className="w-[18px] h-[18px]" strokeWidth={1.7} />
+                <span className="hidden xl:inline text-xs font-medium uppercase tracking-[0.08em]">
+                  Account
+                </span>
+              </Link>
+            )}
+
+            {/* Mobile drawer toggle */}
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="Toggle Navigation Menu"
+              aria-expanded={menuOpen}
+              className="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-[6px] text-[#211B1B] hover:bg-[#E9DCC5]/70 cursor-pointer"
+            >
+              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </nav>
+
+        {/* Mobile Drawer */}
+        <AnimatePresence>
+          {menuOpen ? (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              className="lg:hidden overflow-hidden border-t border-[#211B1B]/12 bg-[#FFFCF6]"
+            >
+              <div className="px-4 py-4 space-y-1">
+                {NAV_LINKS.map((link) =>
+                  link.hash ? (
+                    <a
+                      key={link.label}
+                      href={link.to}
+                      onClick={(e) => handleNavClick(e, link)}
+                      className="ld-nav-link w-full justify-between"
                     >
-                      <LogOut className="w-4 h-4" />
-                    </button>
-                  </div>
-                </li>
-              ) : (
-                <li className="mt-3 pt-3 border-t border-[#E8E2D8]">
+                      {link.label}
+                    </a>
+                  ) : (
+                    <NavLink
+                      key={link.label}
+                      to={link.to}
+                      end={link.to === '/'}
+                      onClick={() => setMenuOpen(false)}
+                      className={({ isActive }) =>
+                        `ld-nav-link w-full justify-between ${isActive ? 'is-active' : ''}`
+                      }
+                    >
+                      {link.label}
+                    </NavLink>
+                  )
+                )}
+
+                <div className="pt-3 mt-3 border-t border-[#211B1B]/10 flex flex-col gap-2">
                   <Link
-                    to="/admin/login"
+                    to={
+                      isAuthenticated && user
+                        ? user.role === 'master_admin'
+                          ? '/admin/dashboard'
+                          : '/admin/secondary'
+                        : '/account'
+                    }
                     onClick={() => setMenuOpen(false)}
-                    className="block text-center px-4 py-3 text-xs uppercase tracking-wider font-semibold bg-[#1C1917] text-[#DFBE76] rounded-xl"
+                    className="ld-btn ld-btn--primary w-full"
                   >
-                    Atelier Admin Portal &rarr;
+                    {isAuthenticated && user
+                      ? `Atelier: ${user.username}`
+                      : customer
+                        ? `Account: ${customer.fullName}`
+                        : 'My Account / Orders'}
                   </Link>
-                </li>
-              )}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
-  )
+                </div>
+              </div>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+      </header>
+
+      <AtelierDrawers />
+    </>
+  );
 }

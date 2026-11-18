@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120" fill="none">
+  <defs>
+    <pattern id="pleats" width="40" height="120" patternUnits="userSpaceOnUse">
+      <path d="M0 0C8 35 12 85 0 120" stroke="#682E3B" stroke-opacity="0.16" stroke-width="0.8"/>
+      <path d="M14 0C22 40 24 80 14 120" stroke="#682E3B" stroke-opacity="0.1" stroke-width="0.7"/>
+      <path d="M28 0C36 38 35 82 28 120" stroke="#C16B45" stroke-opacity="0.18" stroke-width="0.7"/>
+      <line x1="39.5" y1="0" x2="39.5" y2="120" stroke="#211B1B" stroke-opacity="0.08" stroke-width="0.6" stroke-dasharray="3 4"/>
+    </pattern>
+  </defs>
+  <rect width="160" height="120" fill="url(#pleats)"/>
+</svg>
+
