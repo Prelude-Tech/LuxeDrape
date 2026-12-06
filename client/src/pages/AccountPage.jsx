@@ -236,7 +236,7 @@ export default function AccountPage() {
           </div>
         ) : !isCustomerAuthenticated ? (
           /* ── Customer Authentication (Sign In / Sign Up / Password Recovery) ── */
-          <div className="max-w-lg mx-auto bg-[#FFFCF6] border border-[#211B1B]/14 rounded-[14px] p-7 sm:p-10 shadow-[var(--shadow-fabric)] space-y-6">
+          <div className="max-w-lg mx-auto bg-[#FFFCF6] border border-[#211B1B]/14 rounded-[14px] p-6 sm:p-8 shadow-[var(--shadow-fabric)] space-y-6">
             <div className="space-y-2 text-center">
               <WovenBadge tone="ivory">Client Folio</WovenBadge>
               <h1 className="ld-type-display-lg text-[#682E3B]">

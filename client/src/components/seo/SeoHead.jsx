@@ -73,7 +73,7 @@ export default function SeoHead({
         name: SITE_NAME,
         url: origin,
         logo: `${origin}/assets/brand/logo-monogram.png`,
-        slogan: 'Draped in your own story.',
+        slogan: 'Draped in your own story',
       },
       ...(Array.isArray(structuredData) ? structuredData : structuredData ? [structuredData] : []),
     ];

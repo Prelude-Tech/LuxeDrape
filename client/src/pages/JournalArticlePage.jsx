@@ -130,7 +130,7 @@ export default function JournalArticlePage() {
         className="sticky top-20 z-30 h-1 w-full bg-[#E9DCC5]/80"
       >
         <div
-          className="h-full bg-gradient-to-r from-[#682E3B] to-[#C16B45] transition-[width] duration-150 ease-out"
+          className="h-full bg-[#682E3B] transition-[width] duration-150 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -186,7 +186,7 @@ export default function JournalArticlePage() {
         </section>
 
         {/* Clean High-Readability Editorial Reading Column + Companion Vector Diagram */}
-        <section className="bg-[#FFFCF6] border-y border-[#211B1B]/12 py-14 sm:py-20">
+        <section className="bg-[#FFFCF6] border-y border-[#211B1B]/12 py-16 sm:py-20">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <article className="lg:col-span-8 space-y-10 max-w-[66ch]">
               <p className="text-lg text-[#211B1B] leading-[1.8] font-medium">

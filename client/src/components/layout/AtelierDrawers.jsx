@@ -383,7 +383,7 @@ export default function AtelierDrawers() {
                   <button
                     type="button"
                     onClick={() => setBagOpen(false)}
-                    className="w-full min-h-[44px] text-xs ld-mono uppercase tracking-widest text-[#E9DCC5] hover:text-[#FFFCF6] underline cursor-pointer"
+                    className="w-full min-h-[44px] text-xs ld-mono tracking-normal text-[#E9DCC5] hover:text-[#FFFCF6] underline cursor-pointer"
                   >
                     Continue Shopping
                   </button>

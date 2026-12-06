@@ -57,7 +57,7 @@ export default function LoginPage() {
         transition={{ duration: 0.35 }}
         className="relative w-full max-w-[440px] z-10"
       >
-        <div className="bg-[#FFFCF6] text-[#211B1B] border border-[#682E3B]/25 rounded-[16px] p-7 sm:p-10 shadow-[var(--shadow-glass)] space-y-6">
+        <div className="bg-[#FFFCF6] text-[#211B1B] border border-[#682E3B]/25 rounded-[16px] p-6 sm:p-8 shadow-[var(--shadow-glass)] space-y-6">
           <div className="text-center space-y-3">
             <Link to="/" className="inline-block">
               <img
@@ -72,7 +72,7 @@ export default function LoginPage() {
                 Staff &amp; Studio Sign In
               </h1>
               <p className="text-xs text-[#645B51] mt-1">
-                Archive catalog curation, bookings, and order administration.
+                Archive catalog selection, bookings, and order administration.
               </p>
             </div>
           </div>
@@ -81,7 +81,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="staff-username"
-                className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#682E3B] mb-1.5"
+                className="block text-xs font-semibold tracking-normal text-[#682E3B] mb-1.5"
               >
                 Administrator Identifier
               </label>
@@ -103,7 +103,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="staff-password"
-                className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#682E3B] mb-1.5"
+                className="block text-xs font-semibold tracking-normal text-[#682E3B] mb-1.5"
               >
                 Passphrase
               </label>

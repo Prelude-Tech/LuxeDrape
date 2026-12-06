@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@zerowing/liquid-glass": "github:MuhammadaliMS/liquid-glass",
     "axios": "^1.21.0",
     "framer-motion": "^14.10.1",
     "lucide-react": "^1.70.0",

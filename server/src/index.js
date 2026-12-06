@@ -20,6 +20,7 @@ const adminRoutes = require('./routes/admin.routes');
 const bookingRoutes = require('./routes/booking.routes');
 const customerRoutes = require('./routes/customer.routes');
 const orderRoutes = require('./routes/order.routes');
+const tryonRoutes = require('./routes/tryon.routes');
 
 const app = express();
 app.set('trust proxy', 1);
@@ -91,6 +92,7 @@ app.use('/api/admin', ensureDbMiddleware, adminRoutes);
 app.use('/api/bookings', ensureDbMiddleware, bookingRoutes);
 app.use('/api/customer', ensureDbMiddleware, customerRoutes);
 app.use('/api/orders', ensureDbMiddleware, orderRoutes);
+app.use('/api/tryon', tryonRoutes);
 
 // ─── Health Check ─────────────────────────────────────────────────────────────
 app.get('/api/health', (req, res) => {

@@ -61,7 +61,7 @@ export default function QuickViewModal({ product, onClose }) {
           </div>
 
           <div className="p-3 rounded-[6px] bg-[#E9DCC5]/45 border border-[#211B1B]/10 flex items-center justify-between gap-3 text-xs">
-            <span className="ld-mono uppercase tracking-wider text-[#645B51]">Fabric</span>
+            <span className="ld-mono tracking-normal text-[#645B51]">Fabric</span>
             <span className="font-semibold text-[#211B1B]">{product.fabric || 'Handloom'}</span>
           </div>
 
@@ -73,7 +73,7 @@ export default function QuickViewModal({ product, onClose }) {
 
           {product.sizes_available?.length > 0 ? (
             <div className="space-y-2">
-              <span className="ld-mono text-[11px] uppercase tracking-wider text-[#645B51] block">
+              <span className="ld-mono text-[11px] tracking-normal text-[#645B51] block">
                 Select Fit / Size
               </span>
               <div className="flex flex-wrap gap-2">

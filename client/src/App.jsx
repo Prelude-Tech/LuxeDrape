@@ -27,7 +27,7 @@ function PageFallback() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-[#E9DCC5] text-[#682E3B] gap-3">
       <LoadingSpinner size="lg" label="Loading LuxeDrape page" />
-      <span className="ld-mono text-xs uppercase tracking-widest text-[#645B51]">
+      <span className="ld-mono text-xs tracking-normal text-[#645B51]">
         Opening Atelier Folio...
       </span>
     </div>

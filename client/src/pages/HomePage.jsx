@@ -129,7 +129,7 @@ const DRAPE_STYLES = [
     idealFabric: 'Tant Cotton, Baluchari, Jamdani, Soft Silk',
     duration: '25 min Atelier Session',
     summary:
-      'Architectural broad box pleats wrapping left-to-right with the twin-shoulder pallu sweep designed for festive gatherings, ceremony rituals, and effortless movement.',
+      'Architectural broad box pleats wrapping left-to-right with the twin-shoulder pallu sweep designed for festive gatherings, ceremony rituals, and unhurried movement.',
   },
   {
     id: 'dhoti',
@@ -257,7 +257,7 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col bg-[#E9DCC5] text-[#211B1B]">
       <SeoHead
         title="Draped in Your Own Story"
-        description="Discover curated sarees, textiles, and professional Indian saree draping at LuxeDrape."
+        description="Discover selected sarees, textiles, and professional Indian saree draping at LuxeDrape."
         path="/"
         image="/assets/images/abstract-silk-glass.webp"
       />
@@ -269,124 +269,179 @@ export default function HomePage() {
            ================================================================= */}
         <section
           id="hero"
-          className="relative overflow-hidden border-b border-[#211B1B]/12 ld-silk-weave"
+          className="relative overflow-hidden border-b border-[#211B1B]/12"
         >
-          {/* Architectural ghost monogram watermark aligned to reference */}
-          <MonogramWatermark className="w-[460px] h-[460px] sm:w-[560px] sm:h-[560px] absolute -top-12 right-[12%] opacity-75" />
+          <liquid-glass
+            backdrop={activePlate.src}
+            dim=".56"
+            inner-light=""
+            style={{ display: 'block' }}
+          >
+            {/* Architectural ghost monogram watermark aligned to reference */}
+            <MonogramWatermark className="w-[460px] h-[460px] sm:w-[560px] sm:h-[560px] absolute -top-12 right-[12%] opacity-40 pointer-events-none" />
 
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              {/* Left Column: Editorial Typography & Dual Actions */}
-              <div className="lg:col-span-6 space-y-7 relative z-10">
-                <div className="flex flex-wrap items-center gap-3">
-                  <WovenBadge tone="ivory">Issue 01 // Analog Silk</WovenBadge>
-                  <span className="ld-type-meta text-[#8E4322] ld-crt-phosphor ld-crt-phosphor--ink">
-                    Contemporary Indian Draping House
-                  </span>
-                </div>
-
-                <h1 className="ld-type-display-xl text-[#682E3B]">
-                  Draped in <span className="italic text-[#211B1B]">your own</span> story.
-                </h1>
-
-                <p className="text-lg sm:text-xl text-[#211B1B] font-light max-w-xl leading-relaxed">
-                  Discover the art of Indian draping. A saree is not just an outfit — it is a woven canvas sculpted by pleat, movement, and intent.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <Link to="/women" className="ld-btn ld-btn--primary">
-                    <span>Explore Collection</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <Link to="/draping" className="ld-btn ld-btn--secondary">
-                    <span>Discover Draping</span>
-                  </Link>
-                </div>
-
-                {/* Reference-aligned Minimal Slide Index (`01 ———— 03`) */}
-                <div className="pt-6 border-t border-[#211B1B]/14 flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <span className="ld-mono text-xs font-semibold text-[#682E3B]">
-                      {activePlate.code}
-                    </span>
-                    <span className="w-20 h-px bg-[#682E3B]/45 inline-block" aria-hidden="true" />
-                    <span className="ld-mono text-xs text-[#645B51]">03</span>
-                  </div>
-
-                  <div className="flex items-center gap-1.5" role="group" aria-label="Hero study plates">
-                    {HERO_PLATES.map((plate, idx) => (
-                      <button
-                        key={plate.code}
-                        type="button"
-                        onClick={() => handleSelectPlate(idx)}
-                        className={`min-h-[36px] px-2.5 rounded-[4px] ld-mono text-[11px] transition-colors cursor-pointer ${
-                          heroIndex === idx
-                            ? 'bg-[#682E3B] text-[#FFFCF6]'
-                            : 'text-[#645B51] hover:text-[#682E3B] hover:bg-[#FFFCF6]/60'
-                        }`}
-                      >
-                        {plate.code}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: CRT + Silk Framed Campaign Plate */}
-              <div className="lg:col-span-6 relative">
-                <div
-                  ref={heroMediaRef}
-                  className="ld-crt-tracking relative max-w-xl mx-auto"
-                >
-                  <div className="ld-crt-tracking__media">
-                    <CampaignFrame
-                      src={activePlate.src}
-                      alt={activePlate.alt}
-                      variant={heroIndex === 2 ? 'riso' : 'crt'}
-                      scanlines
-                      chromatic
-                      curvature
-                      priority
-                      aspectClass="aspect-[3/4] sm:aspect-[4/3] ld-silk-mask"
-                      className="bg-[#211B1B]"
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                {/* Left Column: Editorial Typography & Dual Actions */}
+                <div className="lg:col-span-6 space-y-7 relative z-10">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span
+                      glass=""
+                      className="inline-flex items-center px-3 py-1 rounded-full ld-mono text-[11px] uppercase tracking-[0.14em] text-[#FFFCF6]"
+                      style={{
+                        '--glass-tint': 'rgba(104, 46, 59, 0.38)',
+                        '--glass-ior': 1.5,
+                        '--glass-frost': 0.14,
+                        '--glass-chroma': 0.008,
+                      }}
                     >
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-[#211B1B]/55 via-transparent to-transparent pointer-events-none"
-                      />
-                      <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 z-10">
-                        <div>
-                          <p className="ld-mono text-[10px] tracking-[0.14em] uppercase text-[#E2A284] ld-crt-phosphor">
-                            {activePlate.label}
-                          </p>
-                          <p className="ld-display italic text-xl text-[#FFFCF6]">
-                            {activePlate.caption}
-                          </p>
-                        </div>
-                        <span className="ld-mono text-[10px] px-2.5 py-1 rounded-[4px] bg-[#211B1B]/80 border border-[#E9DCC5]/25 text-[#E9DCC5]">
-                          CH // {activePlate.code}
-                        </span>
-                      </div>
-                    </CampaignFrame>
+                      Issue 01 // Analog Silk
+                    </span>
+                    <span className="ld-type-meta text-[#E2A284] ld-crt-phosphor">
+                      Contemporary Indian Draping House
+                    </span>
+                  </div>
+
+                  <h1 className="ld-type-display-xl text-[#FFFCF6]">
+                    Draped in <span className="italic text-[#E9DCC5]">your own</span> story.
+                  </h1>
+
+                  <p className="text-lg sm:text-xl text-[#E9DCC5] font-light max-w-xl leading-relaxed">
+                    Discover the art of Indian draping. A saree is not just an outfit — it is a woven canvas sculpted by pleat, movement, and intent.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <Link
+                      to="/women"
+                      glass=""
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-[#FFFCF6]"
+                      style={{
+                        '--glass-tint': 'rgba(104, 46, 59, 0.48)',
+                        '--glass-depth': 1.3,
+                        '--glass-dome': 1.15,
+                        '--glass-ior': 1.5,
+                        '--glass-frost': 0.12,
+                        '--glass-pull': 14,
+                        '--glass-chroma': 0.008,
+                      }}
+                    >
+                      <span>Explore Collection</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <Link
+                      to="/draping"
+                      glass=""
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-[#FFFCF6]"
+                      style={{
+                        '--glass-tint': 'rgba(233, 220, 197, 0.16)',
+                        '--glass-ior': 1.5,
+                        '--glass-frost': 0.14,
+                        '--glass-pull': 12,
+                      }}
+                    >
+                      <span>Discover Draping</span>
+                    </Link>
+                  </div>
+
+                  {/* Reference-aligned Minimal Slide Index (`01 ———— 03`) */}
+                  <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <span className="ld-mono text-xs font-semibold text-[#FFFCF6]">
+                        {activePlate.code}
+                      </span>
+                      <span className="w-20 h-px bg-white/35 inline-block" aria-hidden="true" />
+                      <span className="ld-mono text-xs text-[#E9DCC5]/70">03</span>
+                    </div>
+
+                    <div className="flex items-center gap-1.5" role="group" aria-label="Hero study plates">
+                      {HERO_PLATES.map((plate, idx) => (
+                        <button
+                          key={plate.code}
+                          type="button"
+                          glass=""
+                          onClick={() => handleSelectPlate(idx)}
+                          className="min-h-[36px] px-3 rounded-lg ld-mono text-[11px] cursor-pointer text-[#FFFCF6]"
+                          style={{
+                            '--glass-tint':
+                              heroIndex === idx
+                                ? 'rgba(104, 46, 59, 0.5)'
+                                : 'rgba(255, 252, 246, 0.08)',
+                            '--glass-ior': 1.5,
+                            '--glass-frost': 0.12,
+                          }}
+                        >
+                          {plate.code}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                {/* Subtle silk curtain trigger marker */}
-                <span className="sr-only">{heroRevealed ? 'Hero loaded' : 'Revealing'}</span>
+                {/* Right Column: CRT + Silk Framed Campaign Plate */}
+                <div className="lg:col-span-6 relative">
+                  <div
+                    ref={heroMediaRef}
+                    className="ld-crt-tracking relative max-w-xl mx-auto"
+                  >
+                    <div className="ld-crt-tracking__media">
+                      <CampaignFrame
+                        src={activePlate.src}
+                        alt={activePlate.alt}
+                        variant={heroIndex === 2 ? 'riso' : 'crt'}
+                        scanlines
+                        chromatic
+                        curvature
+                        priority
+                        aspectClass="aspect-[3/4] sm:aspect-[4/3] ld-silk-mask"
+                        className="bg-[#211B1B]"
+                      >
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-gradient-to-t from-[#211B1B]/55 via-transparent to-transparent pointer-events-none"
+                        />
+                        <div
+                          glass=""
+                          className="absolute bottom-4 left-4 right-4 rounded-xl px-4 py-3 flex items-end justify-between gap-3 z-10"
+                          style={{
+                            '--glass-tint': 'rgba(33, 27, 27, 0.35)',
+                            '--glass-ior': 1.5,
+                            '--glass-frost': 0.16,
+                            '--glass-chroma': 0.008,
+                          }}
+                        >
+                          <div>
+                            <p className="ld-mono text-[10px] tracking-[0.14em] uppercase text-[#E2A284] ld-crt-phosphor">
+                              {activePlate.label}
+                            </p>
+                            <p className="ld-display italic text-xl text-[#FFFCF6]">
+                              {activePlate.caption}
+                            </p>
+                          </div>
+                          <span className="ld-mono text-[10px] px-2.5 py-1 rounded-[4px] bg-[#211B1B]/80 border border-[#E9DCC5]/25 text-[#E9DCC5]">
+                            CH // {activePlate.code}
+                          </span>
+                        </div>
+                      </CampaignFrame>
+                    </div>
+                  </div>
+
+                  {/* Subtle silk curtain trigger marker */}
+                  <span className="sr-only">{heroRevealed ? 'Hero loaded' : 'Revealing'}</span>
+                </div>
               </div>
             </div>
-          </div>
+          </liquid-glass>
         </section>
 
         {/* =================================================================
             2. THE COLLECTIONS (Asymmetric Editorial Grid)
            ================================================================= */}
-        <section id="collections" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-20 sm:py-24">
+        <section id="collections" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#211B1B]/14">
             <div className="space-y-2 max-w-xl">
               <p className="ld-type-meta text-[#8E4322]">The Fabric &amp; The Occasion</p>
               <h2 className="ld-type-display-lg text-[#682E3B]">
-                Curated <span className="italic text-[#211B1B]">Collections</span>
+                Selected <span className="italic text-[#211B1B]">Collections</span>
               </h2>
             </div>
             <p className="text-sm text-[#645B51] max-w-md leading-relaxed">
@@ -411,7 +466,7 @@ export default function HomePage() {
                       src={col.image}
                       alt={col.title}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                      className="w-full h-full object-cover  transition-transform duration-500 ease-out"
                     />
                     <div className="absolute top-3.5 left-3.5 z-10">
                       <span className="ld-woven-badge">{col.index}</span>
@@ -447,17 +502,17 @@ export default function HomePage() {
             className="absolute inset-0 ld-silk-pleats opacity-35 pointer-events-none"
           />
 
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-20 sm:py-28">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-7 space-y-6">
                 <span className="ld-woven-badge ld-woven-badge--copper">
                   Pillar 02 // The Art
                 </span>
                 <h2 className="ld-type-display-xl text-[#E9DCC5]">
-                  More than a drape. <span className="italic text-[#FFFCF6]">An expression.</span>
+                  More than a drape, <span className="italic text-[#FFFCF6]">an expression</span>
                 </h2>
                 <p className="text-base sm:text-lg text-[#CFC5B7] max-w-2xl leading-relaxed">
-                  The way a saree is selected, pleated, pressed, and pinned alters how it moves with your body. Our draping stylists tailor every fold for endurance, posture, and effortless ease.
+                  The way a saree is selected, pleated, pressed, and pinned alters how it moves with your body. Our draping stylists tailor every fold for endurance, posture, and unhurried ease.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
@@ -505,7 +560,7 @@ export default function HomePage() {
                     className="absolute inset-0 bg-gradient-to-t from-[#211B1B]/65 via-transparent to-transparent"
                   />
                   <div className="absolute bottom-5 left-5 right-5 z-10">
-                    <p className="ld-mono text-[11px] uppercase tracking-widest text-[#E2A284]">
+                    <p className="ld-mono text-[11px] tracking-normal text-[#E2A284]">
                       Studio Consultation
                     </p>
                     <p className="ld-display text-2xl text-[#FFFCF6] mt-1">
@@ -521,7 +576,7 @@ export default function HomePage() {
         {/* =================================================================
             4. SHOP THE LOOK (Hotspots Connected to Live /api/products Data)
            ================================================================= */}
-        <section id="shop-the-look" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-20 sm:py-24">
+        <section id="shop-the-look" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="space-y-2">
               <p className="ld-type-meta text-[#8E4322]">Campaign to Archive // Shop the Look</p>
@@ -555,7 +610,7 @@ export default function HomePage() {
                     className={`absolute -translate-x-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] rounded-full ld-mono text-xs font-semibold flex items-center justify-center border-2 transition-transform cursor-pointer ${
                       isSelected
                         ? 'bg-[#682E3B] text-[#FFFCF6] border-[#FFFCF6] scale-110 shadow-lg'
-                        : 'bg-[#FFFCF6]/92 text-[#211B1B] border-[#682E3B] hover:scale-105'
+                        : 'bg-[#FFFCF6]/92 text-[#211B1B] border-[#682E3B] '
                     }`}
                   >
                     {pin.label}
@@ -619,7 +674,7 @@ export default function HomePage() {
                     </div>
 
                     <div className="p-3.5 rounded-[6px] bg-[#E9DCC5]/50 border border-[#211B1B]/10 text-xs text-[#211B1B] space-y-1">
-                      <p className="ld-mono uppercase tracking-wider text-[10px] text-[#8E4322]">
+                      <p className="ld-mono tracking-normal text-[10px] text-[#8E4322]">
                         Matching Styling Pairing
                       </p>
                       <p className="text-[#645B51]">
@@ -674,7 +729,7 @@ export default function HomePage() {
                       key={item._id}
                       type="button"
                       onClick={() => setActiveHotspot(idx)}
-                      className={`p-2.5 rounded-[8px] border text-left transition-all cursor-pointer ${
+                      className={`p-2.5 rounded-[8px] border text-left transition-colors cursor-pointer ${
                         activeHotspot === idx
                           ? 'bg-[#682E3B] text-[#FFFCF6] border-[#682E3B]'
                           : 'bg-[#FFFCF6] text-[#211B1B] border-[#211B1B]/12 hover:border-[#682E3B]/45'
@@ -693,7 +748,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Curated Live Catalog Strip */}
+          {/* Selected Live Catalog Strip */}
           {remainingShowcase.length > 0 ? (
             <div className="mt-14 pt-10 border-t border-[#211B1B]/12">
               <div className="flex items-center justify-between mb-6">
@@ -730,7 +785,7 @@ export default function HomePage() {
                       <button
                         type="button"
                         onClick={() => addToBag(item)}
-                        className="mt-1.5 ld-mono text-[10px] uppercase tracking-wider text-[#8E4322] hover:underline cursor-pointer"
+                        className="mt-1.5 ld-mono text-[10px] tracking-normal text-[#8E4322] hover:underline cursor-pointer"
                       >
                         + Add to Bag
                       </button>
@@ -747,7 +802,7 @@ export default function HomePage() {
            ================================================================= */}
         <section
           id="drape-library"
-          className="bg-[#F4EDE0] border-y border-[#211B1B]/12 py-20 sm:py-24"
+          className="bg-[#F4EDE0] border-y border-[#211B1B]/12 py-16 sm:py-20"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -793,7 +848,7 @@ export default function HomePage() {
 
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#211B1B]/10">
                   <div>
-                    <dt className="ld-mono text-[11px] uppercase tracking-wider text-[#645B51]">
+                    <dt className="ld-mono text-[11px] tracking-normal text-[#645B51]">
                       Pleat Geometry
                     </dt>
                     <dd className="text-sm font-semibold text-[#211B1B] mt-0.5">
@@ -801,7 +856,7 @@ export default function HomePage() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="ld-mono text-[11px] uppercase tracking-wider text-[#645B51]">
+                    <dt className="ld-mono text-[11px] tracking-normal text-[#645B51]">
                       Recommended Textiles
                     </dt>
                     <dd className="text-sm font-semibold text-[#211B1B] mt-0.5">
@@ -828,7 +883,7 @@ export default function HomePage() {
         {/* =================================================================
             6. STORIES IN FABRIC (Journal with Risograph & Ordered Dither)
            ================================================================= */}
-        <section id="journal" className="relative overflow-hidden py-20 sm:py-24">
+        <section id="journal" className="relative overflow-hidden py-16 sm:py-20">
           <img
             src="/assets/images/risograph-texture.webp"
             alt=""
@@ -886,7 +941,7 @@ export default function HomePage() {
                   </div>
 
                   <div className="pt-4 border-t border-[#211B1B]/10 flex items-center justify-between">
-                    <span className="ld-mono text-[11px] uppercase tracking-wider text-[#645B51]">
+                    <span className="ld-mono text-[11px] tracking-normal text-[#645B51]">
                       LuxeDrape Print Folio
                     </span>
                     <Link
@@ -907,7 +962,7 @@ export default function HomePage() {
         {/* =================================================================
             7. WORN WITH LOVE (Honest Occasion & Experience Commitments)
            ================================================================= */}
-        <section className="bg-[#FFFCF6] border-t border-[#211B1B]/12 py-20 sm:py-24">
+        <section className="bg-[#FFFCF6] border-t border-[#211B1B]/12 py-16 sm:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
             <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
               <p className="ld-type-meta text-[#8E4322]">The Occasion // Worn with Care</p>
@@ -946,7 +1001,7 @@ export default function HomePage() {
            ================================================================= */}
         <section
           data-surface="mulberry"
-          className="relative overflow-hidden bg-[#682E3B] text-[#FFFCF6] py-20 sm:py-28"
+          className="relative overflow-hidden bg-[#682E3B] text-[#FFFCF6] py-16 sm:py-20"
         >
           <div
             aria-hidden="true"
@@ -954,13 +1009,13 @@ export default function HomePage() {
           />
 
           <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-8">
-            <div className="inline-flex items-center gap-2 ld-mono text-xs uppercase tracking-[0.2em] text-[#E2A284]">
+            <div className="inline-flex items-center gap-2 ld-mono text-xs tracking-normal text-[#E2A284]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Atelier Closing Note</span>
             </div>
 
             <h2 className="ld-type-display-xl text-[#FFFCF6]">
-              Your story deserves a <span className="italic text-[#E9DCC5]">beautiful drape.</span>
+              Your story deserves a <span className="italic text-[#E9DCC5]">beautiful drape</span>
             </h2>
 
             <p className="text-base sm:text-lg text-[#E3D6C3] max-w-xl mx-auto leading-relaxed">

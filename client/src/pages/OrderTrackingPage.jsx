@@ -158,7 +158,7 @@ export default function OrderTrackingPage() {
 
             {order.statusHistory?.length > 0 ? (
               <div className="pt-4 border-t border-[#211B1B]/10 space-y-2">
-                <h2 className="ld-mono text-xs uppercase tracking-wider text-[#8E4322]">
+                <h2 className="ld-mono text-xs tracking-normal text-[#8E4322]">
                   Timestamped Activity Log
                 </h2>
                 <ul className="space-y-1.5 text-xs text-[#211B1B]">

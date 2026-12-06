@@ -36,7 +36,7 @@
   --ld-status-success-ink: var(--ld-olive-ink);
   --ld-status-warn-bg: rgba(193, 107, 69, 0.15);
   --ld-status-warn-ink: var(--ld-copper-ink);
-  --ld-status-danger-bg: rgba(104, 46, 59, 0.12);
+  --ld-status-danger-bg: rgba(0, 0, 0, 0.08);
   --ld-status-danger-ink: var(--ld-mulberry-deep);
 
   /* ── 2. Typography Tokens ───────────────────────────────────────────────── */
@@ -88,16 +88,16 @@
   /* ── 5. Shadows (Silk, Satin, Recessed, Glass) ──────────────────────────── */
   --shadow-fabric:
     0 12px 34px -10px rgba(33, 27, 27, 0.12),
-    0 3px 10px -2px rgba(104, 46, 59, 0.06);
+    0 3px 10px -2px rgba(0, 0, 0, 0.08);
   --shadow-fabric-hover:
     0 22px 46px -12px rgba(33, 27, 27, 0.18),
-    0 6px 16px -4px rgba(104, 46, 59, 0.1);
+    0 6px 16px -4px rgba(0, 0, 0, 0.08);
   --shadow-satin:
     inset 0 1px 0 rgba(255, 252, 246, 0.72),
-    inset 0 -1px 0 rgba(104, 46, 59, 0.08);
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
   --shadow-recessed:
     inset 0 2px 5px rgba(33, 27, 27, 0.08),
-    inset 0 1px 2px rgba(104, 46, 59, 0.06);
+    inset 0 1px 2px rgba(0, 0, 0, 0.08);
   --shadow-glass:
     0 18px 42px -14px rgba(33, 27, 27, 0.18),
     inset 0 1px 0 rgba(255, 252, 246, 0.56);
@@ -105,16 +105,16 @@
   /* ── 6. Borders & Hairlines ─────────────────────────────────────────────── */
   --border-hairline: 1px solid var(--surface-border);
   --border-editorial: 1px solid var(--surface-border-strong);
-  --border-irregular: 1px dashed rgba(104, 46, 59, 0.34);
+  --border-irregular: 1px dashed rgba(0, 0, 0, 0.08);
 
   /* ── 7. Glass & Analog Texture Tokens ───────────────────────────────────── */
   --glass-light-bg: rgba(255, 252, 246, 0.76);
   --glass-ivory-bg: rgba(233, 220, 197, 0.78);
   --glass-dark-bg: rgba(33, 27, 27, 0.84);
-  --glass-mulberry-bg: rgba(104, 46, 59, 0.86);
+  --glass-mulberry-bg: rgba(0, 0, 0, 0.08);
   --glass-blur: blur(14px);
   --crt-scanline-opacity: 0.035;
-  --ld-watermark-ink: rgba(104, 46, 59, 0.055);
+  --ld-watermark-ink: rgba(0, 0, 0, 0.08);
   --ld-watermark-light: rgba(233, 220, 197, 0.06);
 
   /* ── 8. Motion & Z-Layers ───────────────────────────────────────────────── */
@@ -142,7 +142,7 @@
   --surface-accent-cta: var(--ld-copper-deep);
   --surface-accent-ink: var(--ld-copper-ink);
   --surface-border: rgba(33, 27, 27, 0.16);
-  --surface-border-strong: rgba(104, 46, 59, 0.36);
+  --surface-border-strong: rgba(0, 0, 0, 0.08);
 
   /* Legacy aliases mapped smoothly to Part 2 system */
   --canvas: var(--surface-bg);
@@ -170,7 +170,7 @@
   --surface-accent-cta: var(--ld-copper-deep);
   --surface-accent-ink: var(--ld-copper-ink);
   --surface-border: rgba(33, 27, 27, 0.16);
-  --surface-border-strong: rgba(104, 46, 59, 0.36);
+  --surface-border-strong: rgba(0, 0, 0, 0.08);
   background-color: var(--surface-bg);
   color: var(--surface-ink);
 }

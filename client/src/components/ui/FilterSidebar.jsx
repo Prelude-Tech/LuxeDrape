@@ -77,7 +77,7 @@ export default function FilterSidebar({
 
       {/* Availability */}
       <div className="space-y-2">
-        <h4 className="ld-mono text-[11px] uppercase tracking-wider text-[#645B51]">
+        <h4 className="ld-mono text-[11px] tracking-normal text-[#645B51]">
           Availability
         </h4>
         <div className="grid grid-cols-2 gap-1.5">
@@ -103,7 +103,7 @@ export default function FilterSidebar({
 
       {/* Price */}
       <div className="space-y-2">
-        <h4 className="ld-mono text-[11px] uppercase tracking-wider text-[#645B51]">
+        <h4 className="ld-mono text-[11px] tracking-normal text-[#645B51]">
           Price (INR)
         </h4>
         <div className="space-y-1">
@@ -127,7 +127,7 @@ export default function FilterSidebar({
 
       {/* Fabric */}
       <div className="space-y-2">
-        <h4 className="ld-mono text-[11px] uppercase tracking-wider text-[#645B51]">
+        <h4 className="ld-mono text-[11px] tracking-normal text-[#645B51]">
           Fabric &amp; Weave
         </h4>
         <div className="space-y-1 max-h-48 overflow-y-auto pr-1">
@@ -155,7 +155,7 @@ export default function FilterSidebar({
 
       {/* Colour */}
       <div className="space-y-2">
-        <h4 className="ld-mono text-[11px] uppercase tracking-wider text-[#645B51]">
+        <h4 className="ld-mono text-[11px] tracking-normal text-[#645B51]">
           Colour Note
         </h4>
         <div className="space-y-1">
@@ -179,7 +179,7 @@ export default function FilterSidebar({
 
       {/* Occasion */}
       <div className="space-y-2">
-        <h4 className="ld-mono text-[11px] uppercase tracking-wider text-[#645B51]">
+        <h4 className="ld-mono text-[11px] tracking-normal text-[#645B51]">
           Occasion
         </h4>
         <div className="space-y-1">
@@ -203,7 +203,7 @@ export default function FilterSidebar({
 
       {/* Style / Garment Silhouette */}
       <div className="space-y-2 pt-2 border-t border-[#211B1B]/10">
-        <h4 className="ld-mono text-[11px] uppercase tracking-wider text-[#645B51]">
+        <h4 className="ld-mono text-[11px] tracking-normal text-[#645B51]">
           Silhouette Style
         </h4>
         <div className="space-y-1 max-h-56 overflow-y-auto pr-1">

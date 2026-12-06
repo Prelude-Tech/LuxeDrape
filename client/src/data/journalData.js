@@ -34,7 +34,7 @@ export const JOURNAL_ARTICLES = [
       {
         heading: 'Fabric Memory Is Structural, Not Decorative',
         paragraphs: [
-          'Every woven textile responds differently to gravity. Lighter organza and chiffons suspend effortlessly in motion, while denser silk sarees carry deliberate weight along the border and pallu.',
+          'Every woven textile responds differently to gravity. Lighter organza and chiffons suspend smoothly in motion, while denser silk sarees carry deliberate weight along the border and pallu.',
           'Rather than forcing thick fabrics into narrow synthetic pins, matching pleat width to weave density allows the fabric to hold clean vertical columns throughout hours of wear.',
         ],
         pullQuote: 'A drape feels lighter on the body when gravity works with the border weight instead of fighting it.',

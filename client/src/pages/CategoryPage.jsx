@@ -26,7 +26,7 @@ const SORT_OPTIONS = [
   { value: 'newest', label: 'Newest Arrivals' },
   { value: 'price-asc', label: 'Price: Low to High' },
   { value: 'price-desc', label: 'Price: High to Low' },
-  { value: 'name-asc', label: 'Curated (A–Z)' },
+  { value: 'name-asc', label: 'Alphabetical (A–Z)' },
 ];
 
 const INITIAL_FILTERS = {
@@ -196,7 +196,7 @@ export default function CategoryPage({ defaultCategory }) {
 
       <main id="main-content" className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-10 py-10">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 ld-mono text-xs uppercase tracking-wider text-[#645B51] mb-7">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 ld-mono text-xs tracking-normal text-[#645B51] mb-7">
           <Link to="/" className="hover:text-[#682E3B] transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 text-[#8E4322]" />
           <Link to={`/${activeCategory.toLowerCase()}`} className="font-semibold text-[#682E3B]">
@@ -221,7 +221,7 @@ export default function CategoryPage({ defaultCategory }) {
               </span>
             </h1>
             <p className="text-sm text-[#645B51] max-w-xl">
-              Curated pieces fetched live from our studio inventory with transparent INR pricing and textile provenance.
+              Selected pieces fetched live from our studio inventory with transparent INR pricing and textile provenance.
             </p>
           </div>
 
@@ -251,7 +251,7 @@ export default function CategoryPage({ defaultCategory }) {
               <Link
                 key={cat}
                 to={`/${cat.toLowerCase()}`}
-                className={`min-h-[40px] px-4 inline-flex items-center rounded-[6px] text-xs font-semibold uppercase tracking-wider border transition-colors ${
+                className={`min-h-[40px] px-4 inline-flex items-center rounded-[6px] text-xs font-semibold tracking-normal border transition-colors ${
                   activeCategory === cat
                     ? 'bg-[#682E3B] border-[#682E3B] text-[#FFFCF6]'
                     : 'bg-[#FFFCF6] border-[#211B1B]/14 text-[#211B1B] hover:border-[#682E3B]'

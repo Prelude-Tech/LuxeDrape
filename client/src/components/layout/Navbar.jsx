@@ -188,7 +188,7 @@ export default function Navbar() {
                 className="hidden sm:inline-flex min-w-[44px] min-h-[44px] items-center justify-center gap-1.5 sm:px-2.5 rounded-[6px] text-[#211B1B] hover:text-[#682E3B] hover:bg-[#E9DCC5]/65 transition-colors"
               >
                 <User className="w-[18px] h-[18px]" strokeWidth={1.7} />
-                <span className="hidden xl:inline text-xs font-medium uppercase tracking-[0.08em]">
+                <span className="hidden xl:inline text-xs font-medium tracking-normal">
                   Account
                 </span>
               </Link>

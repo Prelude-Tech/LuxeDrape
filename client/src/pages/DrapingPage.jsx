@@ -30,6 +30,7 @@ import {
   WovenBadge,
 } from '../components/ui/LuxeUI';
 import api from '../lib/api';
+import SareeTryOnStudio from '../components/draping/SareeTryOnStudio';
 
 const formatINR = (value) =>
   new Intl.NumberFormat('en-IN', {
@@ -121,7 +122,7 @@ function AvailabilityCalendar({ value, minDate, onChange }) {
 
       <div className="grid grid-cols-7 gap-1 text-center mb-2">
         {WEEKDAYS.map((wd) => (
-          <span key={wd} className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51]">
+          <span key={wd} className="ld-mono text-[10px] tracking-normal text-[#645B51]">
             {wd}
           </span>
         ))}
@@ -144,7 +145,7 @@ function AvailabilityCalendar({ value, minDate, onChange }) {
                 isPast
                   ? 'text-[#A69D90]/60 cursor-not-allowed line-through'
                   : isActive
-                    ? 'bg-[#C16B45] text-[#211B1B] font-bold border border-[#682E3B] shadow-xs cursor-pointer'
+                    ? 'bg-[#C16B45] text-[#211B1B] font-semibold border border-[#682E3B] shadow-xs cursor-pointer'
                     : 'text-[#211B1B] hover:bg-[#E9DCC5] border border-transparent cursor-pointer'
               }`}
             >
@@ -503,10 +504,16 @@ export default function DrapingPage() {
               <SilkTabs
                 tabs={[
                   { id: 'book', label: 'Book Appointment' },
+                  { id: 'tryon', label: 'Virtual Saree Try-On' },
                   { id: 'manage', label: 'Manage Booking' },
                 ]}
                 activeId={modeTab}
-                onChange={setModeTab}
+                onChange={(tab) => {
+                  setModeTab(tab);
+                  if (tab === 'tryon') {
+                    document.getElementById('booking-workspace')?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
               />
               <a
                 href={whatsappHref}
@@ -573,7 +580,7 @@ export default function DrapingPage() {
                       <p className="text-sm text-[#645B51] leading-relaxed">{svc.description}</p>
 
                       <div className="pt-3 border-t border-[#211B1B]/10 space-y-1.5">
-                        <p className="ld-mono text-[10px] uppercase tracking-wider text-[#8E4322]">
+                        <p className="ld-mono text-[10px] tracking-normal text-[#8E4322]">
                           Included in session
                         </p>
                         <ul className="space-y-1.5">
@@ -609,21 +616,30 @@ export default function DrapingPage() {
         {/* Booking Studio / Manage Appointment Workspace */}
         <section
           id="booking-workspace"
-          className="bg-[#F4EDE0] border-t border-[#211B1B]/14 py-14 sm:py-20"
+          className="scroll-mt-24 bg-[#F4EDE0] border-t border-[#211B1B]/14 py-16 sm:py-20"
         >
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
-            {modeTab === 'book' ? (
+            {modeTab === 'tryon' ? (
+              <SareeTryOnStudio
+                onBookWithSaree={(sareeName) => {
+                  setNotes((prev) =>
+                    prev ? prev : `Virtual Try-On saree selected: ${sareeName}`
+                  );
+                  setModeTab('book');
+                }}
+              />
+            ) : modeTab === 'book' ? (
               confirmedBooking ? (
                 /* ── Mulberry Glass Confirmation Panel ──────────────────────── */
                 <div
                   data-surface="mulberry"
-                  className="ld-cart-panel p-7 sm:p-10 space-y-7 relative overflow-hidden"
+                  className="ld-cart-panel p-6 sm:p-8 space-y-7 relative overflow-hidden"
                 >
                   <div className="flex items-center justify-between gap-4 border-b border-[#E9DCC5]/20 pb-5">
                     <div className="flex items-center gap-3">
                       <CheckCircle2 className="w-7 h-7 text-[#E2A284]" />
                       <div>
-                        <p className="ld-mono text-xs uppercase tracking-widest text-[#E2A284]">
+                        <p className="ld-mono text-xs tracking-normal text-[#E2A284]">
                           Appointment Confirmed
                         </p>
                         <h2 className="ld-display text-3xl text-[#FFFCF6]">
@@ -636,7 +652,7 @@ export default function DrapingPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 bg-[#4F212B]/75 p-5 rounded-[10px] border border-[#E9DCC5]/20">
                     <div>
-                      <span className="ld-mono text-[10px] uppercase tracking-wider text-[#E3D6C3] block">
+                      <span className="ld-mono text-[10px] tracking-normal text-[#E3D6C3] block">
                         Reference Number
                       </span>
                       <strong className="ld-mono text-lg text-[#FFFCF6]">
@@ -644,7 +660,7 @@ export default function DrapingPage() {
                       </strong>
                     </div>
                     <div>
-                      <span className="ld-mono text-[10px] uppercase tracking-wider text-[#E3D6C3] block">
+                      <span className="ld-mono text-[10px] tracking-normal text-[#E3D6C3] block">
                         Service &amp; Fee
                       </span>
                       <strong className="text-base text-[#FFFCF6]">
@@ -652,7 +668,7 @@ export default function DrapingPage() {
                       </strong>
                     </div>
                     <div>
-                      <span className="ld-mono text-[10px] uppercase tracking-wider text-[#E3D6C3] block">
+                      <span className="ld-mono text-[10px] tracking-normal text-[#E3D6C3] block">
                         Date &amp; Time
                       </span>
                       <strong className="ld-mono text-sm text-[#FFFCF6]">
@@ -660,13 +676,13 @@ export default function DrapingPage() {
                       </strong>
                     </div>
                     <div>
-                      <span className="ld-mono text-[10px] uppercase tracking-wider text-[#E3D6C3] block">
+                      <span className="ld-mono text-[10px] tracking-normal text-[#E3D6C3] block">
                         Occasion
                       </span>
                       <span className="text-sm text-[#E9DCC5]">{confirmedBooking.occasion}</span>
                     </div>
                     <div className="sm:col-span-2">
-                      <span className="ld-mono text-[10px] uppercase tracking-wider text-[#E3D6C3] block">
+                      <span className="ld-mono text-[10px] tracking-normal text-[#E3D6C3] block">
                         {confirmedBooking.locationType === 'studio' ? 'Studio Location' : 'On-Location Venue'}
                       </span>
                       <span className="text-sm text-[#E9DCC5]">
@@ -714,7 +730,7 @@ export default function DrapingPage() {
                 </div>
               ) : (
                 /* ── 4-Stage Guided Ivory Booking Flow ──────────────────────── */
-                <div className="bg-[#FFFCF6] border border-[#211B1B]/14 rounded-[14px] p-6 sm:p-9 shadow-[var(--shadow-fabric)] space-y-8">
+                <div className="bg-[#FFFCF6] border border-[#211B1B]/14 rounded-[14px] p-6 sm:p-8 shadow-[var(--shadow-fabric)] space-y-8">
                   {/* Step Progress Strip */}
                   <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#211B1B]/12">
                     <div>
@@ -754,7 +770,7 @@ export default function DrapingPage() {
                     <div className="space-y-6">
                       <div className="p-4 rounded-[8px] bg-[#E9DCC5]/50 border border-[#682E3B]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                          <span className="ld-mono text-[10px] uppercase tracking-wider text-[#8E4322] block">
+                          <span className="ld-mono text-[10px] tracking-normal text-[#8E4322] block">
                             Selected Service
                           </span>
                           <h3 className="ld-display text-2xl text-[#211B1B]">
@@ -767,7 +783,7 @@ export default function DrapingPage() {
                       </div>
 
                       <div className="space-y-2.5">
-                        <span className="ld-mono text-xs uppercase tracking-wider text-[#682E3B] block">
+                        <span className="ld-mono text-xs tracking-normal text-[#682E3B] block">
                           Select Occasion
                         </span>
                         <div className="flex flex-wrap gap-2">
@@ -823,7 +839,7 @@ export default function DrapingPage() {
                     <div className="space-y-6">
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                         <div className="lg:col-span-6 space-y-2.5">
-                          <span className="ld-mono text-xs uppercase tracking-wider text-[#682E3B] block">
+                          <span className="ld-mono text-xs tracking-normal text-[#682E3B] block">
                             Choose Appointment Date
                           </span>
                           <AvailabilityCalendar
@@ -836,7 +852,7 @@ export default function DrapingPage() {
                         <div className="lg:col-span-6 space-y-5">
                           <div className="space-y-2.5">
                             <div className="flex items-center justify-between">
-                              <span className="ld-mono text-xs uppercase tracking-wider text-[#682E3B]">
+                              <span className="ld-mono text-xs tracking-normal text-[#682E3B]">
                                 Open Time Slots ({formatDisplayDate(selectedDate)})
                               </span>
                               <button
@@ -881,7 +897,7 @@ export default function DrapingPage() {
                           </div>
 
                           <div className="space-y-2.5 pt-2 border-t border-[#211B1B]/10">
-                            <span className="ld-mono text-xs uppercase tracking-wider text-[#682E3B] block">
+                            <span className="ld-mono text-xs tracking-normal text-[#682E3B] block">
                               Service Venue
                             </span>
                             <div className="grid grid-cols-2 gap-2.5">
@@ -966,7 +982,7 @@ export default function DrapingPage() {
                           <div>
                             <label
                               htmlFor="drape-notes"
-                              className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#682E3B] mb-1.5"
+                              className="block text-xs font-semibold tracking-normal text-[#682E3B] mb-1.5"
                             >
                               Saree Weave / Styling Notes (Optional)
                             </label>
@@ -981,7 +997,7 @@ export default function DrapingPage() {
                         </div>
 
                         <div className="md:col-span-5 space-y-3">
-                          <span className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#682E3B]">
+                          <span className="block text-xs font-semibold tracking-normal text-[#682E3B]">
                             Inspiration / Saree Photo (Optional)
                           </span>
                           {inspirationPreview ? (
@@ -1039,7 +1055,7 @@ export default function DrapingPage() {
                     <div className="space-y-6">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-[10px] bg-[#E9DCC5]/45 border border-[#211B1B]/12 text-sm">
                         <div>
-                          <span className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51] block">
+                          <span className="ld-mono text-[10px] tracking-normal text-[#645B51] block">
                             Service &amp; Fee
                           </span>
                           <strong className="text-[#211B1B]">
@@ -1047,13 +1063,13 @@ export default function DrapingPage() {
                           </strong>
                         </div>
                         <div>
-                          <span className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51] block">
+                          <span className="ld-mono text-[10px] tracking-normal text-[#645B51] block">
                             Occasion
                           </span>
                           <strong className="text-[#211B1B]">{resolvedOccasion}</strong>
                         </div>
                         <div>
-                          <span className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51] block">
+                          <span className="ld-mono text-[10px] tracking-normal text-[#645B51] block">
                             Appointment Slot
                           </span>
                           <strong className="ld-mono text-[#682E3B]">
@@ -1061,7 +1077,7 @@ export default function DrapingPage() {
                           </strong>
                         </div>
                         <div>
-                          <span className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51] block">
+                          <span className="ld-mono text-[10px] tracking-normal text-[#645B51] block">
                             Venue
                           </span>
                           <strong className="text-[#211B1B]">
@@ -1071,7 +1087,7 @@ export default function DrapingPage() {
                           </strong>
                         </div>
                         <div>
-                          <span className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51] block">
+                          <span className="ld-mono text-[10px] tracking-normal text-[#645B51] block">
                             Client Contact
                           </span>
                           <span className="text-[#211B1B]">
@@ -1115,7 +1131,7 @@ export default function DrapingPage() {
               )
             ) : (
               /* ── Manage Appointment Workspace (Lookup, Status, Reschedule, Cancel) ── */
-              <div className="bg-[#FFFCF6] border border-[#211B1B]/14 rounded-[14px] p-6 sm:p-9 shadow-[var(--shadow-fabric)] space-y-6">
+              <div className="bg-[#FFFCF6] border border-[#211B1B]/14 rounded-[14px] p-6 sm:p-8 shadow-[var(--shadow-fabric)] space-y-6">
                 <div>
                   <p className="ld-type-meta text-[#8E4322]">Self-Service Portal</p>
                   <h2 className="ld-type-display-md text-[#682E3B]">
@@ -1173,7 +1189,7 @@ export default function DrapingPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
                       <div>
-                        <span className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51] block">
+                        <span className="ld-mono text-[10px] tracking-normal text-[#645B51] block">
                           Scheduled Slot
                         </span>
                         <strong className="ld-mono text-[#682E3B]">
@@ -1181,13 +1197,13 @@ export default function DrapingPage() {
                         </strong>
                       </div>
                       <div>
-                        <span className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51] block">
+                        <span className="ld-mono text-[10px] tracking-normal text-[#645B51] block">
                           Occasion
                         </span>
                         <span>{managedBooking.occasion}</span>
                       </div>
                       <div>
-                        <span className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51] block">
+                        <span className="ld-mono text-[10px] tracking-normal text-[#645B51] block">
                           Venue
                         </span>
                         <span className="text-xs">{managedBooking.locationAddress}</span>
@@ -1196,7 +1212,7 @@ export default function DrapingPage() {
 
                     {managedBooking.status !== 'cancelled' && managedBooking.status !== 'completed' ? (
                       <div className="pt-4 border-t border-[#211B1B]/12 space-y-4">
-                        <h4 className="ld-mono text-xs uppercase tracking-wider text-[#682E3B]">
+                        <h4 className="ld-mono text-xs tracking-normal text-[#682E3B]">
                           Reschedule to Another Open Slot
                         </h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1208,7 +1224,7 @@ export default function DrapingPage() {
                             onChange={(e) => setRescheduleDate(e.target.value)}
                           />
                           <div>
-                            <span className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#682E3B] mb-1.5">
+                            <span className="block text-xs font-semibold tracking-normal text-[#682E3B] mb-1.5">
                               Open Slots
                             </span>
                             <div className="flex flex-wrap gap-1.5">

@@ -106,8 +106,8 @@
   .ld-type-meta {
     font-family: var(--font-mono);
     font-size: var(--text-meta);
-    letter-spacing: var(--tracking-meta);
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    text-transform: none;
     font-variant-numeric: tabular-nums;
   }
 

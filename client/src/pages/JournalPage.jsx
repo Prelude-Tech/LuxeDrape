@@ -35,7 +35,7 @@ export default function JournalPage() {
 
       <main id="main-content" className="flex-1">
         {/* Editorial Masthead */}
-        <section className="relative overflow-hidden border-b border-[#211B1B]/14 py-14 sm:py-20 ld-silk-weave">
+        <section className="relative overflow-hidden border-b border-[#211B1B]/14 py-16 sm:py-20 ld-silk-weave">
           <MonogramWatermark className="w-[420px] h-[420px] absolute -top-12 right-[6%] opacity-55" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
@@ -68,7 +68,7 @@ export default function JournalPage() {
                     type="button"
                     onClick={() => setSelectedCategory(category)}
                     aria-pressed={active}
-                    className={`min-h-[42px] px-4 rounded-[6px] ld-mono text-[11px] uppercase tracking-wider border transition-colors cursor-pointer ${
+                    className={`min-h-[42px] px-4 rounded-[6px] ld-mono text-[11px] tracking-normal border transition-colors cursor-pointer ${
                       active
                         ? 'bg-[#682E3B] border-[#682E3B] text-[#FFFCF6]'
                         : 'bg-[#FFFCF6]/85 border-[#211B1B]/14 text-[#211B1B] hover:border-[#682E3B] hover:text-[#682E3B]'
@@ -83,7 +83,7 @@ export default function JournalPage() {
         </section>
 
         {/* Featured Editorial + Asymmetric Grid */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 space-y-16">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20 space-y-16">
           {leadArticle ? (
             <Link to={`/journal/${leadArticle.slug}`} className="group block">
               <article className="ld-riso-plate rounded-[14px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch bg-[#FFFCF6]">
@@ -98,7 +98,7 @@ export default function JournalPage() {
                   />
                 </div>
 
-                <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-6 ld-selvedge-rule lg:border-t-0 lg:border-l lg:border-[#682E3B]/18">
+                <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 ld-selvedge-rule lg:border-t-0 lg:border-l lg:border-[#682E3B]/18">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between ld-mono text-[11px] text-[#8E4322]">
                       <span>{leadArticle.issueCode}</span>

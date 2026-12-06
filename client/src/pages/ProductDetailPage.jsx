@@ -187,7 +187,7 @@ export default function ProductDetailPage() {
         {product ? (
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 ld-mono text-xs uppercase tracking-wider text-[#645B51] mb-8"
+            className="flex flex-wrap items-center gap-2 ld-mono text-xs tracking-normal text-[#645B51] mb-8"
           >
             <Link to="/" className="hover:text-[#682E3B] transition-colors">
               Home
@@ -310,7 +310,7 @@ export default function ProductDetailPage() {
               </div>
 
               {/* Right Garment Dossier & Purchase Controls */}
-              <div className="lg:col-span-6 bg-[#FFFCF6] border border-[#211B1B]/14 rounded-[12px] p-6 sm:p-9 shadow-[var(--shadow-fabric)] space-y-6">
+              <div className="lg:col-span-6 bg-[#FFFCF6] border border-[#211B1B]/14 rounded-[12px] p-6 sm:p-8 shadow-[var(--shadow-fabric)] space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <WovenBadge tone="ivory">{product.category}</WovenBadge>
@@ -344,7 +344,7 @@ export default function ProductDetailPage() {
                 {/* Size / Fit Matrix (strictly from real sizes_available) */}
                 {product.sizes_available?.length > 0 ? (
                   <div className="space-y-2.5">
-                    <span className="ld-mono text-[11px] uppercase tracking-wider text-[#645B51] block">
+                    <span className="ld-mono text-[11px] tracking-normal text-[#645B51] block">
                       Available Fit / Sizing
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -449,7 +449,7 @@ export default function ProductDetailPage() {
                   {dossierTab === 'details' ? (
                     <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-[#E9DCC5]/35 p-4 rounded-[8px] border border-[#211B1B]/10">
                       <div>
-                        <dt className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51]">
+                        <dt className="ld-mono text-[10px] tracking-normal text-[#645B51]">
                           Fabric (Catalog Record)
                         </dt>
                         <dd className="font-semibold text-[#211B1B] mt-0.5">
@@ -457,7 +457,7 @@ export default function ProductDetailPage() {
                         </dd>
                       </div>
                       <div>
-                        <dt className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51]">
+                        <dt className="ld-mono text-[10px] tracking-normal text-[#645B51]">
                           Colour Note
                         </dt>
                         <dd className="font-semibold text-[#211B1B] mt-0.5">
@@ -465,7 +465,7 @@ export default function ProductDetailPage() {
                         </dd>
                       </div>
                       <div>
-                        <dt className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51]">
+                        <dt className="ld-mono text-[10px] tracking-normal text-[#645B51]">
                           Length &amp; Blouse Format
                         </dt>
                         <dd className="text-[#211B1B] mt-0.5">
@@ -475,7 +475,7 @@ export default function ProductDetailPage() {
                         </dd>
                       </div>
                       <div>
-                        <dt className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51]">
+                        <dt className="ld-mono text-[10px] tracking-normal text-[#645B51]">
                           Care Guidance
                         </dt>
                         <dd className="text-[#211B1B] mt-0.5">
@@ -497,7 +497,7 @@ export default function ProductDetailPage() {
 
                 {/* Styling & Blouse Suggestion Cross-Sell */}
                 <div className="pt-4 border-t border-[#211B1B]/10 text-xs text-[#645B51] space-y-1.5">
-                  <p className="ld-mono uppercase tracking-wider text-[10px] text-[#8E4322]">
+                  <p className="ld-mono tracking-normal text-[10px] text-[#8E4322]">
                     Atelier Styling Notes
                   </p>
                   <p>

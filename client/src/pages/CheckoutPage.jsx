@@ -293,7 +293,7 @@ export default function CheckoutPage() {
       <main id="main-content" className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-10 py-12">
         {confirmedOrder ? (
           /* ── Confirmed Order Receipt ───────────────────────────────────────── */
-          <div className="bg-[#FFFCF6] border border-[#211B1B]/14 rounded-[14px] p-8 sm:p-12 shadow-[var(--shadow-fabric)] max-w-3xl mx-auto space-y-6">
+          <div className="bg-[#FFFCF6] border border-[#211B1B]/14 rounded-[14px] p-6 sm:p-8 shadow-[var(--shadow-fabric)] max-w-3xl mx-auto space-y-6">
             <div className="flex items-center gap-3 pb-5 border-b border-[#211B1B]/12">
               <CheckCircle2 className="w-8 h-8 text-[#4E5132]" />
               <div>
@@ -306,7 +306,7 @@ export default function CheckoutPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 rounded-[10px] bg-[#E9DCC5]/45 border border-[#211B1B]/10">
               <div>
-                <span className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51] block">
+                <span className="ld-mono text-[10px] tracking-normal text-[#645B51] block">
                   Order Number
                 </span>
                 <strong className="ld-mono text-base text-[#682E3B]">
@@ -314,7 +314,7 @@ export default function CheckoutPage() {
                 </strong>
               </div>
               <div>
-                <span className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51] block">
+                <span className="ld-mono text-[10px] tracking-normal text-[#645B51] block">
                   Verified Paid Total
                 </span>
                 <strong className="ld-type-price text-base text-[#211B1B]">
@@ -322,7 +322,7 @@ export default function CheckoutPage() {
                 </strong>
               </div>
               <div>
-                <span className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51] block">
+                <span className="ld-mono text-[10px] tracking-normal text-[#645B51] block">
                   Fulfillment Status
                 </span>
                 <WovenBadge tone="olive">{confirmedOrder.status}</WovenBadge>

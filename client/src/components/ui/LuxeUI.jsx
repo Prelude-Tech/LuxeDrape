@@ -72,7 +72,7 @@ export function SilkInput({
       {label ? (
         <label
           htmlFor={fieldId}
-          className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#682E3B]"
+          className="block text-xs font-semibold tracking-normal text-[#682E3B]"
         >
           {label}
         </label>
@@ -131,7 +131,7 @@ export function SilkDropdown({
       {label ? (
         <span
           id={`${triggerId}-label`}
-          className="block mb-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#682E3B]"
+          className="block mb-1.5 text-xs font-semibold tracking-normal text-[#682E3B]"
         >
           {label}
         </span>

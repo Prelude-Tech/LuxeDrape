@@ -19,10 +19,10 @@ export default function Footer() {
               />
             </Link>
             <p className="ld-display italic text-2xl text-[#E9DCC5]">
-              “Draped in your own story.”
+              “Draped in your own story”
             </p>
             <p className="text-sm text-[#CFC5B7] max-w-sm leading-relaxed">
-              An Indian luxury fashion and draping house treating every saree as a living canvas — balancing handloom craft, personal styling, and expressive contemporary silhouettes.
+              An Indian handloom fashion and draping house treating every saree as a living canvas — balancing handloom craft, personal styling, and expressive contemporary silhouettes.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
@@ -122,8 +122,8 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#CFC5B7]/80">
-          <p>&copy; {new Date().getFullYear()} LuxeDrape Fashion &amp; Draping House.</p>
-          <p className="ld-mono uppercase tracking-[0.12em]">
+          <p>&copy; {new Date().getFullYear()} LuxeDrape Fashion &amp; Draping House</p>
+          <p className="ld-mono tracking-normal">
             Analog Silk Editorial System &middot; INR (₹)
           </p>
         </div>

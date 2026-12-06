@@ -86,7 +86,7 @@ export default function AboutPage() {
                 </div>
 
                 <div
-                  className={`lg:col-span-7 bg-[#FFFCF6] border border-[#211B1B]/14 rounded-[12px] p-6 sm:p-9 space-y-4 shadow-[var(--shadow-fabric)] ${
+                  className={`lg:col-span-7 bg-[#FFFCF6] border border-[#211B1B]/14 rounded-[12px] p-6 sm:p-8 space-y-4 shadow-[var(--shadow-fabric)] ${
                     isAlt ? 'lg:order-1' : ''
                   }`}
                 >

@@ -38,7 +38,7 @@ export default function ProductCard({ product, onQuickView }) {
               src={image_path}
               alt={product_name}
               loading="lazy"
-              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+              className="w-full h-full object-cover  transition-transform duration-500 ease-out"
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
                 if (e.currentTarget.nextElementSibling) {
@@ -150,7 +150,7 @@ export default function ProductCard({ product, onQuickView }) {
                 {product_number}
               </span>
             ) : (
-              <span className="ld-mono text-[10px] uppercase tracking-wider text-[#645B51] block">
+              <span className="ld-mono text-[10px] tracking-normal text-[#645B51] block">
                 Price
               </span>
             )}

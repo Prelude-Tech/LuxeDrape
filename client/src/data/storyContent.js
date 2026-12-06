@@ -11,9 +11,9 @@ export const STORY_SECTIONS = [
     lead: '“A saree is not just an outfit. It is a canvas.”',
     body: [
       'The way a six-yard textile is selected, styled, pleated, and draped transforms how it is felt and remembered. At LuxeDrape, garments are never presented as static commodities — every silhouette invites personal interpretation.',
-      'We bridge timeless Indian textile sensibility with serene contemporary restraint, welcoming wearers across every age group, occasion, and stylistic voice.',
+      'We bridge enduring Indian textile sensibility with serene contemporary restraint, welcoming wearers across every age group, occasion, and stylistic voice.',
     ],
-    annotation: 'TAGLINE // Draped in your own story.',
+    annotation: 'TAGLINE // Draped in your own story',
   },
   {
     id: 'art-of-draping',
@@ -30,7 +30,7 @@ export const STORY_SECTIONS = [
     id: 'textiles',
     index: '03',
     title: 'Our Approach to Textiles',
-    lead: 'Honest material notes and unhurried curation.',
+    lead: 'Honest material notes and unhurried selection.',
     body: [
       'Across silks, organic cottons, organzas, and companion weaves for women, men, kids, and unisex wraps, we prioritize clean visual fidelity over decorative clutter.',
       'We describe fabrics directly as listed in our live atelier archive without inflated labels or unsupported claims — allowing real weave texture, sheen, and drape behaviour to speak clearly.',
@@ -52,9 +52,9 @@ export const STORY_SECTIONS = [
     id: 'people',
     index: '05',
     title: 'Our People',
-    lead: 'Draping stylists, archive curators, and patient listeners.',
+    lead: 'Draping stylists, archive stylists, and patient listeners.',
     body: [
-      'LuxeDrape brings together draping specialists, wardrobe stylists, and catalog curators focused on helping guests feel confident in Indian occasion wear — whether wearing an heirloom piece for the first time or experimenting with modern silhouettes.',
+      'LuxeDrape brings together draping specialists, wardrobe stylists, and catalog stylists focused on helping guests feel confident in Indian occasion wear — whether wearing an heirloom piece for the first time or experimenting with modern silhouettes.',
     ],
     annotation: 'HOUSE // In-studio & on-location styling',
   },
@@ -66,6 +66,6 @@ export const STORY_SECTIONS = [
     body: [
       'There is no single right way to wear a saree. Our role is simply to offer clean textiles, transparent pricing, and thoughtful technical draping support so every client walks out feeling unmistakably themselves.',
     ],
-    annotation: 'PROMISE // Luxurious yet approachable',
+    annotation: 'PROMISE // Woven yet approachable',
   },
 ];
