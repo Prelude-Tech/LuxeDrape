@@ -4,6 +4,7 @@ import { Download, ImagePlus, RefreshCw, Sparkles, UploadCloud, X } from 'lucide
 import api from '../../lib/api';
 import { SilkButton, WovenBadge } from '../ui/LuxeUI';
 import LoadingSpinner from '../ui/LoadingSpinner';
+import LiveSareeMirror from './LiveSareeMirror';
 
 const FALLBACK_SAREES = [
   {
@@ -165,6 +166,7 @@ export default function SareeTryOnStudio({ onBookWithSaree }) {
   };
 
   const sareeChoices = catalogSarees.length > 0 ? catalogSarees : FALLBACK_SAREES;
+  const [mode, setMode] = useState('mirror');
 
   return (
     <div className="ld-tactile-card bg-[#FFFCF6] p-6 sm:p-8 space-y-8">
@@ -175,14 +177,39 @@ export default function SareeTryOnStudio({ onBookWithSaree }) {
             Try a Saree on Your <span className="italic text-[#211B1B]">Own Photograph</span>
           </h2>
           <p className="text-sm text-[#645B51] max-w-2xl">
-            Upload a full-body portrait and pair it with any LuxeDrape handloom saree (or your own saree image) using full-body CatVTON / IDM-VTON draping.
+            Use the instant Live Camera Mirror with a Nivi saree cutout, or upload a full-body portrait for AI saree draping.
           </p>
         </div>
-        <span className="ld-mono text-xs text-[#8E4322]">
-          Full-body overall drape · Max 8 MB
-        </span>
+        <div className="inline-flex rounded-[8px] border border-[#211B1B]/15 bg-[#E9DCC5]/45 p-1 gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={() => setMode('mirror')}
+            className={`px-3 py-1.5 rounded-[6px] ld-mono text-[11px] cursor-pointer transition-colors ${
+              mode === 'mirror' ? 'bg-[#682E3B] text-[#FFFCF6]' : 'text-[#211B1B] hover:bg-[#FFFCF6]/60'
+            }`}
+          >
+            Live Camera Mirror
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode('ai')}
+            className={`px-3 py-1.5 rounded-[6px] ld-mono text-[11px] cursor-pointer transition-colors ${
+              mode === 'ai' ? 'bg-[#682E3B] text-[#FFFCF6]' : 'text-[#211B1B] hover:bg-[#FFFCF6]/60'
+            }`}
+          >
+            AI Photo Try-On
+          </button>
+        </div>
       </div>
 
+      {mode === 'mirror' ? (
+        <LiveSareeMirror
+          sarees={sareeChoices}
+          selectedSaree={selectedCatalogSaree}
+          onSelectSaree={setSelectedCatalogSaree}
+          onBookDraping={onBookDraping}
+        />
+      ) : (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Step 1: Upload Woman's Photo */}
         <div className="lg:col-span-4 space-y-3">
@@ -382,6 +409,7 @@ export default function SareeTryOnStudio({ onBookWithSaree }) {
           ) : null}
         </div>
       </div>
+      )}
     </div>
   );
 }
